@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { Brand, Icon } from './icons.jsx'
 import { copy as c, repository } from './copy.mjs'
 import { L, Locale } from './language.jsx'
-import { Intro, Screen, Lightbox } from './window.jsx'
+import { Intro } from './window.jsx'
 import { Widgets } from './widgets.jsx'
 
 function Top({ lang }) {
@@ -31,10 +31,36 @@ function Top({ lang }) {
 
 function Highlights() {
   return <ul className="wrap features" data-place="" data-show="">
-    {c.highlights.map(([icon, title, text]) => <li key={icon}>
-      <Icon name={icon} size={28}/><L as="h3" text={title}/><L as="p" text={text}/>
+    {c.highlights.map(([key, title, text]) => <li key={key}>
+      <L as="h3" text={title}/><L as="p" text={text}/>
     </li>)}
   </ul>
+}
+
+function Protection() {
+  return <section className="protection" aria-labelledby="protection-title">
+    <div className="prefs-title">
+      <Icon name="shield" size={21}/>
+      <L as="h3" text={c.protectionHeading} id="protection-title"/>
+    </div>
+    <details>
+      <summary>
+        <L text={c.protectionMode}/>
+        <L text={c.newProfile} className="protection-state"/>
+        <Icon name="down" size={17}/>
+      </summary>
+      <L as="p" text={c.protectionExplain}/>
+    </details>
+    <details>
+      <summary>
+        <L text={c.httpsLabel}/>
+        <L text={c.enabled} className="protection-state"/>
+        <Icon name="down" size={17}/>
+      </summary>
+      <L as="p" text={c.httpsExplain}/>
+    </details>
+    <L as="p" className="protection-note" text={c.protectionDemo}/>
+  </section>
 }
 
 function Privacy() {
@@ -43,9 +69,7 @@ function Privacy() {
       <div data-show="">
         <L as="h2" id="privacy-heading" text={c.privacy}/>
         <L as="p" text={c.privacyIntro}/>
-        <div className="native-privacy">
-          <Screen name="privacy" description={['Строгая защита в настройках Prague', 'Strict protection in Prague settings']}/>
-        </div>
+        <Protection/>
       </div>
       <div className="questions" data-place="">
         {c.questions.map(([question, answer], i) =>
@@ -89,6 +113,7 @@ function Bottom() {
     <L as="p" text={c.attribution}/>
     <a href="./MPL-2.0.txt">MPL 2.0</a>
     <L as="a" href="./Manrope-LICENSE.txt" text={c.credits}/>
+    <L as="a" href="./prague-photo.html" text={c.photoCredit}/>
     <a href="#page-top"><L text={c.up}/><Icon name="up" size={16}/></a>
   </footer>
 }
@@ -104,6 +129,5 @@ export function render(lang) {
       <Releases/>
     </main>
     <Bottom/>
-    <Lightbox/>
   </Locale.Provider>)
 }

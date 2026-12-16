@@ -3,13 +3,22 @@ import { resolve } from 'node:path'
 import { createServer, defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+// Match the deployed clean English route in both local HTTP servers.
+function englishRoute(server) {
+  server.middlewares.use((req, _res, next) => {
+    if (/^\/en\/?(?:\?|$)/.test(req.url)) req.url = req.url.replace(/^\/en\/?/, '/en.html')
+    next()
+  })
+}
+
 // React authors the page, but its runtime never ships to visitors. Render both
 // documents *before* Vite processes HTML so it can rebase the local assets.
 function pages() {
   let dev
   return {
     name: 'prague:static-documents',
-    configureServer(server) { dev = server },
+    configureServer(server) { dev = server; englishRoute(server) },
+    configurePreviewServer: englishRoute,
     handleHotUpdate({ file, server }) {
       if (/\.(jsx|mjs)$/.test(file)) {
         server.ws.send({ type: 'full-reload' })

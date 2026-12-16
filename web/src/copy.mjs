@@ -23,9 +23,12 @@ export const copy = {
   source: ['Исходный код', 'Source code'],
   mode: ['Панель вкладок', 'Tab bar'],
   placement: ['Положение панели вкладок', 'Tab bar position'],
-  capture: ['Снимок экрана Prague для Windows', 'Prague for Windows screenshot'],
-  enlarge: ['Увеличить', 'Enlarge'],
-  close: ['Закрыть', 'Close'],
+  demoBadge: ['Демо на сайте', 'Website demo'],
+  demoNote: ['Положение панели можно изменить прямо здесь.', 'Try moving the tab bar here.'],
+  newTab: ['Новая вкладка', 'New tab'],
+  address: ['Введите поисковый запрос или адрес', 'Search or enter address'],
+  search: ['Искать в Интернете', 'Search the web'],
+  browserDemo: ['Предпросмотр новой вкладки Prague, панель можно перемещать', 'Prague new tab preview with movable tabs'],
   edges: [
     ['left', ['Слева', 'Left'], ['Окно Prague с вкладками слева', 'Prague with tabs on the left']],
     ['top', ['Сверху', 'Top'], ['Окно Prague с вкладками сверху', 'Prague with tabs at the top']],
@@ -33,15 +36,15 @@ export const copy = {
     ['bottom', ['Снизу', 'Bottom'], ['Окно Prague с вкладками снизу', 'Prague with tabs at the bottom']],
   ],
   highlights: [
-    ['shield', ['Меньше слежки', 'Less tracking'], [
+    ['privacy', ['Меньше слежки', 'Less tracking'], [
       'Prague блокирует известные трекеры. Сетевые подсказки отключены: пока вы печатаете, Prague не отправляет текст поисковику.',
       'Prague blocks known trackers. Online suggestions are off, so Prague doesn’t send your text to a search engine as you type.',
     ]],
-    ['memory', ['Контроль памяти', 'Memory controls'], [
+    ['releases', ['Контроль памяти', 'Memory controls'], [
       'Найдите вкладку, которая занимает много памяти, и выгрузите её. Она останется в списке и загрузится заново, когда вы вернётесь.',
       'Find a memory-hungry tab and unload it. It stays in your tab list and reloads when you return.',
     ]],
-    ['layout', ['Своя раскладка', 'Your own layout'], [
+    ['preview', ['Своя раскладка', 'Your own layout'], [
       'Перенесите вкладки к любому краю окна. Даже со свёрнутой панелью можно искать вкладки, открывать закладки и журнал.',
       'Place tabs on any edge of the window. Tab search, bookmarks and history stay accessible even with the sidebar closed.',
     ]],
@@ -70,12 +73,29 @@ export const copy = {
     ]],
   ],
   privacySource: ['Проверить настройки в коде', 'Review the settings in code'],
+  protectionHeading: ['Защита от отслеживания', 'Tracking protection'],
+  protectionMode: ['Строгая', 'Strict'],
+  newProfile: ['В новом профиле', 'In a new profile'],
+  protectionExplain: [
+    'Блокирует больше трекеров. Если сайт работает некорректно, режим можно изменить в настройках браузера.',
+    'Blocks more trackers. If a site does not work properly, you can change the mode in the browser settings.',
+  ],
+  httpsLabel: ['Только HTTPS', 'HTTPS-Only Mode'],
+  enabled: ['Включён', 'On'],
+  httpsExplain: [
+    'Prague предлагает защищённое соединение. Если сайт поддерживает только HTTP, браузер предупреждает перед переходом.',
+    'Prague tries a secure connection first. If a site only supports HTTP, the browser warns you before opening it.',
+  ],
+  privacyPreview: ['Настройки нового профиля Prague', 'Prague’s new profile settings'],
+  protectionDemo: ['Обзор настроек. Здесь параметры браузера не меняются.', 'Settings overview. This page doesn’t change your browser settings.'],
   widgetTitle: ['Новая вкладка под ваши задачи', 'A new tab for your routine'],
   widgetIntro: [
-    'Семь виджетов работают локально. Оставьте нужные, поменяйте их местами или скройте все сразу. Порядок сохранится.',
-    'Seven widgets run locally. Pick the ones you need, rearrange them or hide them all. Prague remembers the order.',
+    'В тестовой сборке новый профиль открывается без виджетов. Добавляйте нужные, меняйте их порядок или скройте все сразу. Ниже можно попробовать каждый.',
+    'In the preview build, new profiles start without widgets. Add what you need, move widgets around or hide them all. You can try each one below.',
   ],
   widgetChoice: ['Выберите виджет', 'Choose a widget'],
+  widgetLocal: ['Демо · данные не покидают страницу', 'Demo · data stays on this page'],
+  enableJS: ['Включите JavaScript, чтобы попробовать инструменты прямо здесь.', 'Enable JavaScript to try the tools here.'],
   widgets: [
     ['focus', ['Фокус', 'Focus'], ['Запустите таймер, когда пора сосредоточиться. Для этого не нужна отдельная вкладка.', 'Start a focus timer without opening another site.']],
     ['clock', ['Часы', 'Clock'], ['Выберите часовой пояс и формат времени: 12 или 24 часа.', 'Choose a time zone and a 12- or 24-hour clock.']],
@@ -96,7 +116,8 @@ export const copy = {
   testing: ['Тестирование', 'Testing'],
   planned: ['В планах', 'Planned'],
   build: ['Как собрать', 'Build guide'],
-  credits: ['Лицензия шрифта', 'Font licence'],
+  credits: ['Шрифт', 'Font licence'],
+  photoCredit: ['Фото: Ввласенко', 'Photo: Ввласенко'],
   up: ['Наверх', 'Back to top'],
   attribution: ['Независимый браузер на основе Gecko', 'An independent browser built on Gecko'],
 }

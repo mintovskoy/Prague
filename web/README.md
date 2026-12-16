@@ -10,33 +10,27 @@ Use Node.js 22.12+ or 24 LTS. In this directory:
 ```sh
 npm ci --ignore-scripts
 npm run dev
-```
-
-To build, verify and preview production output:
-
-```sh
 npm run build
 npm run check
 npm run preview
 ```
 
-Publish only `dist/`. For an offline preview, open `dist/index.html` or `dist/en.html` with all sibling files in place. On Windows PowerShell, `npm.cmd` also works. The site does **not** publish a browser release.
+Publish only `dist/`. To preview without a server, open `dist/index.html` or `dist/en.html` with sibling assets in place. On Windows PowerShell, `npm.cmd` also works. Site publication does not publish a browser release.
 
-## How it works
+## Design and data
 
-- React and Vite run at build time. Each document contains its compiled styles, translations and small standalone script. No React runtime, CSS chunk, remote fonts, analytics or tracking cookies.
-- Cloudflare Pages serves `/` and `/en`. Language changes happen in the open document. They preserve the visible reading position, selected tab bar position, open questions and widget selection, not an old URL fragment. In file previews, the original filename stays unchanged.
-- Without JavaScript, both localized HTML documents, navigation, radio controls and disclosures work. Opening a capture displays the original image. With JavaScript, the viewer starts at fit and offers a centered 1:1 view.
-- `src/copy.mjs` holds RU/EN text pairs. Keep release status accurate. Do not add downloads until the corresponding artifacts and distribution checks exist.
+- The preview renders real HTML with the Prague logo, dark theme tokens from [browser.css](../ui/browser.css), and placement based on [stage-layout](../stage-layout/) and [stage-rail](../stage-rail/). Only the placement controls are live. The address bar and the other browser controls are contextual, not a browser running inside the webpage.
+- The widget lab shares presentation, typography, labels, glyphs and arithmetic/unit routines from [Prague.jsx](../stage-dock/widgets/Prague.jsx) and [Prague.css](../stage-dock/widgets/Prague.css). The web adaptation uses native HTML controls; it doesn't import app stores, read profiles or use privileged APIs. Drafts, focus timer, form state and calculations remain page-local. No background or clipboard delegation, server calls, account, analytics, or storage.
+- The protection section uses the native Prague [preferences theme](../ui/preferences.css) with readable disclosures. It describes the browser's [defaults](../docs/PRIVACY.md) but cannot change browser settings. Copy about new profiles refers to the tested preview build, not an installer.
+- React and Vite run at build time. Each document contains compiled styles and an isolated standalone script. No React runtime or CSS chunk is needed. Both locale routes remain usable without JS. With JS, the locale control keeps the reader's actual position and state without reloading or inheriting an old hash fragment.
+- Keep releases truthful. Do not add links until public artifacts and distribution checks exist.
 
-## Provenance
+## Licences
 
-All 24 WebP captures are lossless screenshots or direct crops from **Prague Rail for Windows**, build 20261216163859, in a clean test profile. Both locales show the four native panel positions, the seven local widgets and the tracking protection control. The profile uses the built-in coal background and mint palette. See [widget source](../stage-dock/widgets/Prague.jsx), [widget styles](../stage-dock/widgets/Prague.css), [rail](../stage-rail/) and [privacy notes](../docs/PRIVACY.md). The tests compare every capture against the SHA-256 catalogue in `tests/captures.json`. Update it only from fresh, reviewed and sanitized captures.
+Code and original web design: [MPL 2.0](public/MPL-2.0.txt). Manrope ships locally with Latin and Cyrillic WOFF2 subsets under the [SIL Open Font License](public/Manrope-LICENSE.txt).
 
-The background behind the browser is a photograph of Prague, **not** a browser wallpaper: [Prague skyline view](https://commons.wikimedia.org/wiki/File:Prague_skyline_view.jpg) by MurderousPass, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), delivered locally as WebP. The Prague logo is supplied by the browser project. The site source uses the [Mozilla Public License 2.0](public/MPL-2.0.txt).
+[**Vltava in Prague at sunset**](https://commons.wikimedia.org/wiki/File:Vltava_in_Prague_at_sunset.jpg), photographed by [Ввласенко](https://commons.wikimedia.org/wiki/User:%D0%92%D0%B2%D0%BB%D0%B0%D1%81%D0%B5%D0%BD%D0%BA%D0%BE), is licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), as are its WebP derivatives. The source photo is 5590 × 2993; [prague-skyline.webp](public/prague-skyline.webp) was converted with light noise reduction from the Commons 3840 × 2056 rendition, without upscaling. Responsive copies (640, 1280 and 1920 pixels wide) are monochrome. CSS crops and darkens the background. This is site photography, not a browser wallpaper. [Published credits](public/prague-photo.html) · [Plain-text notice](public/prague-photo.txt).
 
-Manrope is bundled locally from the locked Fontsource package. Only Latin and Cyrillic variable WOFF2 subsets ship, under the [SIL Open Font License](public/Manrope-LICENSE.txt).
+## Regression checks
 
-## Manual regression checks
-
-Check both direct routes, repeat the language switch quickly and use the back/forward buttons. Click Widgets, manually scroll back to the top and change language: the viewport must stay at the top. Choose Left, Top, Right and Bottom, then each widget. Recheck the viewer at 320px, desktop width and reduced motion. Inspect network requests: only same-site static resources should load during normal browsing.
+Check both languages, click an anchor then scroll away and switch locale rapidly. Check all four panel positions at desktop and phone sizes. Open settings disclosures with Enter or Space, try all seven widgets, then switch language preserving widget state. Confirm the mobile viewport requests only one appropriate hero image and that the page makes no off-site requests.

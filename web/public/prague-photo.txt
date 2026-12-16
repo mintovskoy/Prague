@@ -1,0 +1,22 @@
+Влтава в Праге на закате / Vltava in Prague at sunset
+
+Автор / Author: Ввласенко
+https://commons.wikimedia.org/wiki/User:%D0%92%D0%B2%D0%BB%D0%B0%D1%81%D0%B5%D0%BD%D0%BA%D0%BE
+
+Оригинал / Source:
+https://commons.wikimedia.org/wiki/File:Vltava_in_Prague_at_sunset.jpg
+
+Лицензия оригинала и производных / Licence of the original and derivatives:
+Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Изменения: конвертация в WebP с лёгким шумоподавлением из версии Wikimedia 3840×2056
+(оригинальное фото 5590×2993), уменьшенные чёрно-белые версии для
+предпросмотра сайта, кадрирование и затемнение фона в CSS.
+Changes: converted with light noise reduction from the 3840×2056 Wikimedia rendition of the
+5590×2993 original. Responsive grayscale WebP sizes. The website
+crops and darkens the photo with CSS.
+
+Этот снимок не является обоями, поставляемыми с браузером.
+The photo is not a wallpaper distributed with the browser.
+The source code and fonts keep their separate licences.

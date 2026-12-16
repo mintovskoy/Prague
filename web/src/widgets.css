@@ -1,31 +1,126 @@
-/* SPDX-License-Identifier: MPL-2.0 */
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this file,
+ * You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Safe dark profile of Prague's stage-dock/widgets/Prague.css. Values
+   and classes match its product cards; styles own no browser resources. */
 .widgets{padding:var(--space) 0}
 .widgets .pair{align-items:center}
-.choice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:clamp(28px,4vw,55px)}
-.choice label{font-size:clamp(.85rem,1.23vw,1rem);font-weight:600}
-.examples{background:var(--panel);border-radius:18px;flex-basis:100%;margin-top:18px}
-.example{display:none;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,6.8vw,110px);padding:clamp(44px,6.1vw,88px) clamp(34px,7vw,114px)}
-#focus:checked~.examples .focus,#clock:checked~.examples .clock,#week:checked~.examples .week,#draft:checked~.examples .draft,#calculator:checked~.examples .calculator,#converter:checked~.examples .converter,#progress:checked~.examples .progress{display:grid}
-.native-widget{aspect-ratio:1.84;display:grid;align-items:center;min-width:0;width:100%;max-width:460px;justify-self:center}
-.native-widget .shot{border-radius:24px}
-.example h3{font-size:clamp(1.8rem,2.75vw,2.6rem)}
-.example p{margin-top:14px;max-width:40ch}
-@media(max-width:1030px){
-  .choice{justify-content:center}
-  .choice label{padding:0 12px}
+.widget-lab{
+  display:grid;
+  grid-template-columns:minmax(11.6rem,.9fr) minmax(0,2.25fr);
+  grid-template-rows:repeat(7,minmax(38px,auto));
+  gap:4px 0;
+  max-width:890px;
+  margin:clamp(26px,4vw,48px) auto 0;
+  padding:clamp(10px,1.8vw,21px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#151618;
 }
-@media(max-width:780px){
-  .choice{justify-content:flex-start;gap:6px}
-  .choice label{padding:0 11px;min-height:40px;background:var(--panel)}
-  .example{grid-template-columns:1fr;gap:30px;padding:clamp(22px,5vw,40px)}
-  .example p{margin-top:11px}
-  .example h3{font-size:1.5rem}
-  .native-widget{max-width:380px}
-  .examples{margin-top:12px}
+.widget-lab>label{grid-column:1;display:flex;align-items:center;gap:10px;padding:7px 13px;
+  min-height:39px;border-radius:7px;font-size:.915rem;font-weight:630;color:#bdc7c4}
+.widget-lab input[type=radio]:checked+label{color:var(--deep);background:var(--mint)}
+.widget-lab input[type=radio]:checked+label::before{content:"";width:5px;height:5px;background:currentColor;border-radius:50%;flex-shrink:0}
+#prague-deck{
+  --pg-soft:#acb8b4;
+  --pg-surface:#1c2022;
+  --pg-border:#363d40;
+  --pg-ink:#f1f5f3;
+  --pg-hover:#343c3d;
+  --pg-on:#c6ded2;
+  --pg-on-ink:#16241f;
+  --pg-font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --pg-padding:17px;
+  grid-column:2;
+  grid-row:1/8;
+  min-width:0;
+  display:grid;
+  grid-template-rows:1fr auto;
+  gap:8px;
+  align-items:center;
+  border-left:1px solid #ffffff13;
+  padding:16px clamp(14px,4vw,60px) 9px;
+  margin-left:17px;
+  color:var(--pg-ink);
+  font:500 14px/1.3 var(--pg-font);
+  font-variant-numeric:tabular-nums;
 }
-@media(max-width:460px){
-  .choice label{font-size:.79rem;padding:0 9px;flex-grow:1}
+#prague-deck .example{display:none;gap:14px;align-items:center;justify-items:center}
+#lab-f:checked~.examples .focus,#lab-c:checked~.examples .clock,
+#lab-w:checked~.examples .week,#lab-n:checked~.examples .draft,
+#lab-a:checked~.examples .calculator,#lab-u:checked~.examples .converter,
+#lab-p:checked~.examples .progress{display:grid}
+#prague-deck .pg-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  width:min(100%,310px);min-width:0;min-height:130px;
+  padding:var(--pg-padding);border-radius:19px;
+  border:1px solid var(--pg-border);background:var(--pg-surface);
+  box-shadow:0 3px 12px #00000009;
+}
+#prague-deck .pg-row,#prague-deck .pg-split{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#prague-deck .pg-row{color:var(--pg-soft);font-size:13px;font-weight:550;min-height:28px}
+#prague-deck .pg-clock-body time,#prague-deck .pg-focus time{
+  font:550 35px/1.15 "Segoe UI Variable Display",var(--pg-font);letter-spacing:-.045em;font-variant-numeric:tabular-nums
+}
+#prague-deck .pg-clock-body time small{font-size:13px;letter-spacing:normal;margin-inline-start:5px}
+#prague-deck .pg-date{color:var(--pg-soft);font-size:13px;margin-top:4px}
+#prague-deck .pg-dial{width:59px;height:59px;color:var(--pg-on)}
+#prague-deck .pg-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;margin-inline:-4px}
+#prague-deck .pg-dates time{display:grid;gap:6px;place-items:center}
+#prague-deck .pg-dates time span{text-transform:uppercase;font-size:10.5px;color:var(--pg-soft);letter-spacing:.02em}
+#prague-deck .pg-dates b{
+  display:grid;place-items:center;
+  width:min(27px,100%);height:27px;font-size:14px;font-weight:550;border-radius:9px
+}
+#prague-deck .pg-dates [aria-current=date] b{background:var(--pg-on);color:var(--pg-on-ink)}
+#prague-deck :is(.pg-focus,.pg-progress) progress{
+  appearance:none;background:var(--pg-hover);border:0;height:3px;width:100%;border-radius:3px;overflow:hidden
+}
+#prague-deck progress::-moz-progress-bar{background:var(--pg-on)}
+#prague-deck progress::-webkit-progress-bar{background:var(--pg-hover)}
+#prague-deck progress::-webkit-progress-value{background:var(--pg-on)}
+#prague-deck :is(button,select){font:inherit;color:inherit;border:0;min-width:0;background:transparent;padding:0;border-radius:8px}
+#prague-deck :is(button,select):not(:disabled):hover{background:var(--pg-hover)}
+#prague-deck :is(button,select):disabled{cursor:default;opacity:.5}
+#prague-deck :is(button,select,input,textarea):focus-visible{outline:2px solid var(--pg-on);outline-offset:2px}
+#prague-deck .pg-actions{display:inline-flex;gap:3px;align-items:center}
+#prague-deck .pg-action{display:grid;place-items:center;width:29px;height:31px}
+#prague-deck .pg-month{text-align:left;padding:3px;margin-inline-start:-3px;font-size:13px;min-height:30px}
+#prague-deck .pg-month::first-letter{text-transform:uppercase}
+#prague-deck .pg-action.pg-primary{background:var(--pg-on);color:var(--pg-on-ink);width:35px;height:35px;border-radius:50%}
+#prague-deck .pg-action.pg-primary:not(:disabled):hover{background:var(--pg-ink);color:var(--pg-surface)}
+#prague-deck select{padding:3px 4px 3px 8px;border:1px solid var(--pg-border);
+  min-height:30px;max-width:100%;font-size:12px;line-height:1.35;background-color:#2b3133;cursor:pointer}
+#prague-deck option{color:var(--pg-ink);background:var(--pg-surface)}
+#prague-deck :is(input,textarea){
+  max-width:100%;width:100%;min-width:0;margin:0;padding:7px 10px;border-radius:8px;background:#272d2f;
+  color:var(--pg-ink);border:1px solid var(--pg-border);font:inherit;line-height:1.35
+}
+#prague-deck textarea{resize:vertical;min-height:46px;max-height:96px}
+#prague-deck small{color:var(--pg-soft);font-size:12px}
+#prague-deck output,#prague-deck .pg-progress b{font-size:23px;letter-spacing:-.03em;font-weight:600;overflow-wrap:anywhere}
+#prague-deck .widget-detail{max-width:46ch;text-align:center;font-size:.96rem;color:var(--pg-soft);letter-spacing:0}
+#prague-deck .widget-local,#prague-deck .widget-noscript{text-align:center;font-size:.79rem;color:var(--pg-soft);letter-spacing:0}
+@media(hover:hover){
+  .widget-lab input:not(:checked)+label:hover{background:#ffffff13;color:white}
+}
+@media(max-width:640px){
+  .widget-lab{
+    grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;
+    margin-inline:auto;gap:4px;max-width:500px;padding:9px;
+  }
+  .widget-lab>label{grid-column:auto;justify-content:center;text-align:center;min-height:38px;font-size:clamp(.73rem,2.8vw,.9rem);padding:7px 2px}
+  .widget-lab>label:last-of-type{grid-column:1/-1}
+  .widget-lab input[type=radio]:checked+label::before{display:none}
+  #prague-deck{margin:5px 0 0;grid-column:1/-1;grid-row:auto;
+    border-left:0;border-top:1px solid #ffffff13;padding:14px 3px 5px;
+    min-height:225px;
+  }
+  #prague-deck .pg-card{--pg-padding:12px}
+  #prague-deck .widget-detail{font-size:.885rem}
+  #prague-deck .pg-clock-body time,#prague-deck .pg-focus time{font-size:31px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .example figcaption{animation:enter .3s var(--ease)}
+  #prague-deck .example{animation:enter .26s var(--ease)}
 }

@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: MPL-2.0
+import { widgetLab } from './widget-lab.js'
+
 // The localized page is complete before this enhancement runs. Never use
 // a hash from an earlier navigation to infer where the reader is now.
 const root = document.documentElement
 const language = document.querySelector('.language')
 const translated = [...document.querySelectorAll('[data-other]')]
+const attributeNames = ['aria-label','placeholder','title']
+const localizedAttributes = [...document.querySelectorAll(attributeNames.map(name => '[data-other-' + name + ']').join(','))]
 const regions = [...document.querySelectorAll('[data-place]')]
 const local = location.protocol === 'file:'
 const hosted = /^(?:\/|\/index\.html|\/en(?:\.html|\/)?)$/.test(location.pathname)
@@ -57,6 +61,16 @@ function swapLocale() {
     else item.textContent = item.dataset.other
     item.dataset.other = before
   }
+  for (const element of localizedAttributes) {
+    for (const name of attributeNames) {
+      const target = 'data-other-' + name
+      if (!element.hasAttribute(target)) continue
+      const before = element.getAttribute(name)
+      element.setAttribute(name, element.getAttribute(target))
+      element.setAttribute(target, before)
+    }
+  }
+  refreshLab()
   configureLink()
   const canonical = document.querySelector('link[rel=canonical]')
   canonical.href = document.querySelector('link[hreflang="' + root.lang + '"]').href
@@ -87,34 +101,7 @@ for (const radio of document.querySelectorAll('input[type=radio]')) {
   if (query.get(radio.name) === radio.value) radio.checked = true
 }
 
-const viewer = document.querySelector('dialog')
-if (viewer && typeof viewer.showModal === 'function') {
-  const image = viewer.querySelector('img')
-  const title = viewer.querySelector('strong')
-  const ratio = viewer.querySelector('.ratio')
-  const body = viewer.querySelector('.viewer-body')
-  function setZoom(full) {
-    ratio.setAttribute('aria-pressed', String(full))
-    body.classList.toggle('full', full)
-    // At 1:1, start at the subject rather than the upper left of the window.
-    body.scrollTo(full ? (body.scrollWidth - body.clientWidth) / 2 : 0,
-      full ? (body.scrollHeight - body.clientHeight) / 2 : 0)
-  }
-  ratio.addEventListener('click', () => setZoom(!body.classList.contains('full')))
-  document.addEventListener('click', event => {
-    const link = event.target.closest('[data-expand]')
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-    event.preventDefault()
-    image.src = link.href
-    image.alt = title.textContent = link.querySelector('img').alt
-    viewer.showModal()
-    setZoom(false)
-  })
-  viewer.addEventListener('click', event => {
-    if (event.target === viewer || event.target.closest('.close')) viewer.close()
-  })
-  viewer.addEventListener('close', () => { if (!viewer.open) image.removeAttribute('src') })
-}
+const refreshLab = widgetLab(document.querySelector('.widget-lab'))
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const once = new IntersectionObserver(entries => {
