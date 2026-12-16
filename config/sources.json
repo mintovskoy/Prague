@@ -1,0 +1,17 @@
+{
+  "browser": {
+    "version": "162.0.1",
+    "url": "https://archive.mozilla.org/pub/firefox/releases/162.0.1/source/firefox-162.0.1.source.tar.xz",
+    "bytes": 827675080,
+    "sha512": "1346b00738c3e6ec2fc21203b1b82df9855b1642923cc05ac840d3af3d5301aba6ea44e1f85fd3bb21d6bfebe723a84415e748b93a993b4302820ec2b4ab5f1a",
+    "source_stamp": "fdd738b6e67272b321ff9d63b5fe032badd32d90"
+  },
+  "locale": {
+    "url": "https://github.com/mozilla-l10n/firefox-l10n.git",
+    "language": "ru",
+    "commit": "516c7d88b23603c627933ff817d02b716846ff0c",
+    "git_tree": "8310a808ab493f067e6cdd38768bb970654ce1cd",
+    "files": 360,
+    "manifest_sha256": "1c32f91daa81be92bef01e9bf170bceb7cc2e5284dd971098416ac7cc2ea6fd0"
+  }
+}

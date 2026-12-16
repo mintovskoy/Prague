@@ -1,0 +1,193 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.controls, .switches, .papers, .edge > span, .paper { display: flex; align-items: center; justify-content: center }
+.controls { flex-wrap: wrap; gap: 10px 23px; margin: 34px 0 }
+.switches { padding: 4px; border-radius: 12px; background: var(--surface); gap: 1px }
+.edge > span { font-size: 14px; font-weight: 650; gap: 9px; min-height: 43px; padding: 8px 15px; border-radius: 9px; color: var(--soft); transition: background .22s, color .22s }
+.edge input:checked + span { color: var(--graphite); background: var(--paper) }
+.papers { gap: 2px }
+.paper { width: 46px; height: 48px }
+.swatch { width: 38px; height: 32px; border-radius: 7px; background-size: cover; transition: transform .2s var(--ease) }
+.swatch.vltava { background-image: url('/prague-vltava.svg') }
+.swatch.fold { background-image: url('/prague-fold.svg') }
+.swatch.tram { background-image: url('/prague-tram.svg') }
+.swatch.charles { background-image: url('/prague-charles.svg') }
+.paper input:checked + span { box-shadow: 0 0 0 2px var(--graphite), 0 0 0 4px var(--paper) }
+@media (hover:hover) {
+  .edge:hover input:not(:checked) + span { background: #282b2e; color: var(--paper) }
+  .paper:hover .swatch { transform: translateY(-2px) }
+}
+.window {
+  width: min(100%, 1160px);
+  margin-inline: auto;
+  container-type: inline-size;
+  font-family: var(--ui);
+  font-weight: 450;
+  font-size: clamp(12px, 1vw, 14px);
+  color: #bfc2c8;
+  user-select: none;
+  background: #151618;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 24px 52px -19px #050607c4;
+}
+.window-grid {
+  --bar: 3.15em;
+  --icon: 1.22em;
+  --drag: 8.9em;
+  --side: 19%;
+  height: auto;
+  aspect-ratio: 1.66;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--bar) var(--bar) minmax(0, 1fr);
+  grid-template-areas: 'strip' 'location' 'wall';
+  padding: 1px;
+  line-height: 1.15;
+}
+@supports (width: 1cqw) {
+  .window-grid { font-size: clamp(10px, 1.12cqw, 13px) }
+}
+.window-grid::after { content: ""; position: absolute; inset: 0; border: 1px solid #ffffff33; border-radius: 17px; pointer-events: none }
+.window-grid svg, .tab img { width: var(--icon); height: var(--icon) }
+.strip, .tools, .tab, .location, .url, .system, .search, .pencil { display: flex; align-items: center }
+.strip { grid-area: strip; gap: .4em; padding: .4em var(--drag) .35em 1.65em; min-width: 0; font-size: .95em }
+.strip > svg { margin: 0 .35em }
+.tab { color: #bfc4ca; width: 16%; height: 100%; padding: 0 .7em; gap: .5em; min-width: 0 }
+.tab > span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
+.tab > svg:last-child { margin-left: auto; width: 1.03em; height: 1.03em }
+.tab.active { border-radius: 7px; background: #323539; color: #f1f5f3; font-weight: 600; box-shadow: inset 0 -2px 0 #d1dddf, inset 0 0 0 1px #51565b }
+.tools { margin-left: auto; gap: 1.31em; padding: 0 1.6em 0 .55em }
+.tools > svg:first-child { margin-right: .3em }
+.system { position: absolute; top: 0; right: .66em; height: var(--bar); width: calc(var(--drag) - 1.5em); justify-content: space-between }
+.system svg { width: 1.05em; height: 1.05em }
+.location { grid-area: location; gap: 1.25em; padding: 0 1.1em .25em; border-bottom: 1px solid #3d4045 }
+.location > svg:nth-child(2), .location > svg:nth-child(3) { color: #7e858e }
+.url, .search { gap: .65em; background: #202324; color: #adb3b4; text-align: left; white-space: nowrap; overflow: hidden }
+.url { margin-left: auto; margin-right: 8%; width: 65%; height: 2.25em; padding: 0 1em; font-size: .96em; border-radius: .62em }
+.location > svg:last-child { margin-left: auto }
+.url span { overflow: hidden; text-overflow: ellipsis }
+.url-compact { display: none }
+.wall { grid-area: wall; position: relative; overflow: hidden; display: grid; place-items: center; background: #1b2127 }
+.wall-art {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity .34s var(--ease);
+}
+.wall-art.vltava { opacity: 1 }
+:is(.demo[data-paper=fold], .demo:has([value=fold]:checked)) .wall-art.fold,
+:is(.demo[data-paper=tram], .demo:has([value=tram]:checked)) .wall-art.tram,
+:is(.demo[data-paper=charles], .demo:has([value=charles]:checked)) .wall-art.charles { opacity: 1 }
+:is(.demo[data-paper=charles], .demo:has([value=charles]:checked)) .newtab .brand {
+  color: #151618;
+  text-shadow: none;
+}
+.newtab { z-index: 1; width: 56%; display: grid; justify-items: center; gap: 1.85em; margin-bottom: 9% }
+.newtab .brand { font: 710 3.15em/1 Manrope, var(--ui); color: #f1f5f3; letter-spacing: -.04em; gap: .33em; text-shadow: 0 2px 15px #0005 }
+.newtab .brand img { width: 1.35em; height: 1.35em }
+.search { width: 100%; min-height: 3.3em; padding: .4em 1.25em; border-radius: 1em; font-size: 1.13em; box-shadow: 0 6px 18px #05060740 }
+.pencil { position: absolute; right: 1.1em; bottom: 1.1em; background: #282e30; width: 2.38em; height: 2.38em; justify-content: center; border-radius: 50% }
+
+:is(.demo[data-edge=bottom], .demo:has([value=bottom]:checked)) .window-grid {
+  grid-template-rows: var(--bar) minmax(0, 1fr) calc(1.92 * var(--bar));
+  grid-template-areas: 'location' 'wall' 'strip';
+}
+:is(.demo[data-edge=bottom], .demo:has([value=bottom]:checked)) .strip {
+  position: relative; padding: 3.45em .65em .45em; border-top: 1px solid #3d4045;
+}
+:is(.demo[data-edge=bottom], .demo:has([value=bottom]:checked)) .tools {
+  position: absolute; inset: 0 0 auto; height: 3.1em; border-bottom: 1px solid #3d4045; padding-left: 1.15em;
+}
+:is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .window-grid {
+  grid-template-rows: var(--bar) minmax(0, 1fr);
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  grid-template-areas: 'location location' 'strip wall';
+}
+:is(.demo[data-edge=right], .demo:has([value=right]:checked)) .window-grid {
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  grid-template-areas: 'location location' 'wall strip';
+}
+:is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .strip {
+  flex-direction: column; padding: .65em; align-items: flex-start; gap: .52em;
+}
+:is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .tab {
+  width: 100%; height: 2.65em; padding: 0 .65em;
+}
+:is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .tab.active { box-shadow: inset 2px 0 0 #d1dddf, inset 0 0 0 1px #51565b }
+:is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .tools {
+  margin: auto 0 .55em; padding: 0 .45em; width: 100%; gap: 0; justify-content: space-between;
+}
+:is(.demo[data-edge]:not([data-edge=top]), .demo:has([name=edge]:not([value=top]):checked)) .location { padding-right: var(--drag); padding-bottom: 0 }
+:is(.demo[data-edge]:not([data-edge=top]), .demo:has([name=edge]:not([value=top]):checked)) .url { margin-right: 0 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.demo[data-edge=left], .demo:has([value=left]:checked)) .strip { animation: shift-left .29s var(--ease) }
+  :is(.demo[data-edge=right], .demo:has([value=right]:checked)) .strip { animation: shift-right .29s var(--ease) }
+  :is(.demo[data-edge=top], .demo:has([value=top]:checked)) .strip { animation: shift-top .29s var(--ease) }
+  :is(.demo[data-edge=bottom], .demo:has([value=bottom]:checked)) .strip { animation: shift-bottom .29s var(--ease) }
+}
+@keyframes shift-left { from { transform: translateX(-12%); opacity: .3 } }
+@keyframes shift-right { from { transform: translateX(12%); opacity: .3 } }
+@keyframes shift-top { from { transform: translateY(-20%); opacity: .3 } }
+@keyframes shift-bottom { from { transform: translateY(20%); opacity: .3 } }
+
+@media (max-width: 900px) {
+  .window-grid { aspect-ratio: 1.53 }
+  .strip { padding-left: .6em }
+  .tab { width: 20% }
+  .tools { gap: 1em }
+}
+@media (max-width: 710px) {
+  .switches { width: 100%; max-width: 464px }
+  .edge { flex: 1 }
+  .edge > span { padding: 7px; gap: 6px; font-size: 13px }
+  .controls { flex-direction: column; margin: 26px 0 18px }
+  .paper { width: 51px }
+  .swatch { width: 40px; height: 30px }
+  .window-grid { --side: 23%; --drag: 7.1em; aspect-ratio: 1.2; --bar: 2.84em }
+  .tab { width: 28%; padding-inline: 6px }
+  .tab:nth-child(3), .tools svg:nth-child(4), .tools svg:nth-child(5) { display: none }
+  .tools { padding-right: 1.1em }
+  .newtab { width: 66%; gap: 1.25em; margin-bottom: 14% }
+  .newtab .brand { font-size: 2.5em }
+  .location { gap: .8em; padding-inline: .8em }
+  .url { margin-right: 0; width: 62%; font-size: .9em }
+  .search { min-height: 3.1em; font-size: 1.09em }
+  :is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .wall-art.vltava { object-position: 85% center }
+  :is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .wall-art.tram { object-position: 72% center }
+  :is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .wall-art.charles { object-position: 10% center }
+}
+@media (max-width: 500px) {
+  .window-grid { font-size: 10px; aspect-ratio: 1.12; --side: 19%; --icon: 1.1em; --drag: 6.5em }
+  .window-grid::after, .window { border-radius: 12px }
+  .edge > span { flex-direction: column; font-size: 12px; min-height: 55px; line-height: 1.35; gap: 4px; padding: 6px 2px }
+  .tab:nth-child(2) { display: none }
+  .tab { width: 44% }
+  .tab.active { font-size: .94em }
+  .url { padding-left: .6em; width: auto; flex: 1; font-size: .85em }
+  .location > svg:nth-child(3), .location > svg:first-child { display: none }
+  .newtab { width: 72% }
+  .newtab .brand { font-size: 2.25em }
+  .search { font-size: 1em }
+  .tools { gap: .7em }
+  :is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .tab { display: flex; justify-content: center }
+  :is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .strip { align-items: center }
+  :is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .tools { flex-direction: column; gap: 1em }
+  :is(.demo[data-edge=left], .demo[data-edge=right], .demo:has([value=left]:checked, [value=right]:checked)) .tab > :not(:first-child) { display: none }
+  .url-full { display: none }
+  .url-compact { display: inline }
+}
+@media (max-width: 380px) {
+  .window-grid { --drag: 5em }
+  .location > svg:nth-child(2), .tools > svg:nth-child(3) { display: none }
+  .tab { width: 50% }
+  .newtab .brand { font-size: 2em }
+  .newtab { width: 82% }
+}

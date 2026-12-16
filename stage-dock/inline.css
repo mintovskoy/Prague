@@ -1,0 +1,34 @@
+:host([prague-inline]) {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+:host([prague-inline]) .wrapper {
+  box-sizing: border-box;
+  width: auto;
+  padding: 0;
+  flex: 1 1 auto;
+}
+:host([prague-inline]) .buttons-wrapper {
+  padding: 0;
+  margin: 0;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+:host([prague-inline]) .tools-and-extensions:not(.overflow-button) {
+  flex: 1 1 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+:host([prague-inline]) .bottom-actions {
+  padding-inline: 5px 1px;
+}
+:host([prague-inline]) .actions-list > moz-button[view] {
+  scroll-snap-align: start;
+  -moz-window-dragging: no-drag;
+}
+:host([prague-inline]) .actions-list {
+  gap: 1px;
+}

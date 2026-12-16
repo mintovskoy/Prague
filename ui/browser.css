@@ -1,0 +1,144 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Prague / Windows. Keep layout, hit targets, titlebar dragging, hover panels,
+ * tab grouping and accessibility in native chrome. Theme extensions win.
+ * Color pairs also follow an explicitly selected light or dark built-in theme.
+ */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  :root#main-window:not([mini-window], [chromeless-window], [web-extension-popup-window]):is(
+    [theme-in-app], :not([lwtheme], [theme-effective-id])
+  ) {
+    --prague-shell: light-dark(#eff0f1, #151618);
+    --prague-dim-shell: light-dark(#f4f5f6, #191a1c);
+    --prague-surface: light-dark(#ffffff, #222427);
+    --prague-selected: light-dark(#ffffff, #323539);
+    --prague-line: light-dark(#ced1d5, #3d4045);
+    --prague-rim: light-dark(#bec3c9, #54585f);
+    --prague-ink: light-dark(#191c20, #f1f2f4);
+    --prague-secondary: light-dark(#454b54, #bfc4cb);
+    --prague-focus: light-dark(#365779, #aacdec);
+    --prague-hover: light-dark(#e0e3e6, #26292d);
+    --prague-pressed: light-dark(#cfd4da, #3d4147);
+    --prague-keyline: light-dark(#424b55, #d2dae2);
+    --prague-outer-radius: 9px;
+    --prague-inner-radius: 7px;
+
+    /* Put chrome colors on the body, one level below theme consumer's
+     * inline variables (notably the built-in private-window theme). */
+    & > body {
+      --toolbox-background-image: none;
+      --toolbox-background-gradient: image(transparent);
+      --toolbox-background-color: var(--prague-shell);
+      --toolbox-background-color-inactive: var(--prague-dim-shell);
+      --toolbox-text-color: var(--prague-ink);
+      --toolbox-text-color-current: var(--prague-ink);
+      --toolbox-text-color-inactive: var(--prague-secondary);
+      --toolbar-background-color: var(--prague-shell);
+      --toolbar-text-color: var(--prague-ink);
+      --toolbarseparator-color: var(--prague-line);
+      --chrome-content-separator-color: var(--prague-line);
+      --tabs-navbar-separator-color: var(--prague-line);
+      --sidebar-background-color: var(--prague-shell);
+      --sidebar-text-color: var(--prague-ink);
+      --sidebar-border-color: var(--prague-line);
+      --panel-background-color: var(--prague-surface);
+      --panel-text-color: var(--prague-ink);
+      --panel-border-color: var(--prague-line);
+      --panel-border-radius: 12px;
+
+      --toolbarbutton-background-color-hover: var(--prague-hover);
+      --toolbarbutton-background-color-active: var(--prague-pressed);
+      --toolbarbutton-border-radius: var(--prague-inner-radius);
+      --toolbarbutton-icon-fill: var(--prague-secondary);
+      --toolbarbutton-icon-fill-hover: var(--prague-ink);
+      --toolbarbutton-icon-fill-active: var(--prague-ink);
+      --toolbarbutton-icon-fill-disabled: var(--prague-secondary);
+      --focus-outline-color: var(--prague-focus);
+
+      /* Keep the native address-bar geometry when its popup opens. */
+      --toolbar-field-background-color: var(--prague-surface);
+      --toolbar-field-background-color-focus: var(--prague-surface);
+      --toolbar-field-text-color: var(--prague-ink);
+      --toolbar-field-text-color-focus: var(--prague-ink);
+      --toolbar-field-border-color: var(--prague-line);
+      --toolbar-field-border-color-focus: var(--prague-focus);
+      --urlbar-background-color: var(--prague-surface);
+      --urlbar-background-color-focus: var(--prague-surface);
+      --urlbar-border-radius: var(--prague-outer-radius);
+      --urlbarview-border-radius: var(--prague-outer-radius);
+      --urlbarview-background-color-hover: var(--prague-hover);
+      --urlbarview-background-color-selected: var(--prague-pressed);
+      --urlbarview-text-color-selected: var(--prague-ink);
+      --urlbarview-text-color-secondary: var(--prague-secondary);
+      --urlbarview-text-color-action: var(--prague-ink);
+
+      --tab-border-radius: var(--prague-outer-radius);
+      --tab-background-color: transparent;
+      --tab-background-color-hover: var(--prague-hover);
+      --tab-background-color-selected: var(--prague-selected);
+      --tab-text-color: var(--prague-secondary);
+      --tab-text-color-hover: var(--prague-ink);
+      --tab-text-color-selected: var(--prague-ink);
+      --tab-border-color-selected: var(--prague-rim);
+      --tab-border-color-selected-leading: var(--prague-rim);
+      --tab-border-color-selected-trailing: var(--prague-rim);
+      --tab-border-color-accent: image(var(--prague-rim));
+      --tab-box-shadow-selected: none;
+      --tab-icon-fill-loading: var(--prague-focus);
+    }
+
+    /* Geometry outside the compact and touch modes only. No window controls,
+     * security indicators or tab/scrollbar calculations are resized here. */
+    @media (width > 900px) and (pointer: fine) {
+      &:not([uidensity="compact"], [uidensity="touch"], [customizing]) {
+        --toolbarbutton-padding-outer: 1px;
+        --bookmark-block-padding: 3px;
+      }
+    }
+
+    & :is(#urlbar, #searchbar) {
+      --chrome-box-shadow: light-dark(rgb(13 17 23 / 14%), rgb(0 0 0 / 34%));
+    }
+
+    /* A restrained edge on the selected item moves with the tab strip.
+     * Leave container identity lines, group selection and DnD stacks alone. */
+    & #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([usercontextid], [multiselected]) {
+      --tab-box-shadow-selected: inset 2px 0 var(--prague-keyline);
+    }
+    &[sidebar-positionend] #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([usercontextid], [multiselected]) {
+      --tab-box-shadow-selected: inset -2px 0 var(--prague-keyline);
+    }
+    & #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([usercontextid], [multiselected]) {
+      --tab-box-shadow-selected: inset 0 -2px var(--prague-keyline);
+    }
+    & .tabbrowser-tab[visuallyselected] .tab-label:not([attention]) {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    /* Private mode stays visually distinct even if the user turns off the
+     * dark private theme. The native mask button, name and action stay put. */
+    &[privatebrowsingmode="temporary"] {
+      --prague-shell: light-dark(#e5ebed, #11191c);
+      --prague-dim-shell: light-dark(#ecf0f1, #182124);
+      --prague-selected: light-dark(#ffffff, #293b40);
+      --prague-keyline: light-dark(#28615e, #a6d5cc);
+      --prague-focus: light-dark(#245f59, #a6d5cc);
+      --tabpanel-background-color: #11191c !important;
+
+      & .private-browsing-indicator-button > .toolbarbutton-icon {
+        /* The mask's white face needs a dark disc even in dark mode.
+         * Its native context-stroke supplies a light outside keyline. */
+        fill: #245f59;
+        stroke: light-dark(#245f59, #a6d5cc);
+        background-color: light-dark(#d5e2e2, #263b3d);
+      }
+      & .private-browsing-indicator-button:is(:hover, [open]) > .toolbarbutton-icon {
+        fill: #18463f;
+        stroke: light-dark(#18463f, #d5f5ee);
+        background-color: light-dark(#c0d5d6, #345153);
+      }
+    }
+  }
+}

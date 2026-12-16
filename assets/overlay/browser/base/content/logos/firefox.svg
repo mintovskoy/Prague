@@ -1,0 +1,6 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this file,
+   - You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' >
+  <path fill='context-fill #818389' fill-rule='evenodd' d='M7 1 H17 Q20 1 20 4 V20 Q20 23 17 23 H7 Q4 23 4 20 V4 Q4 1 7 1 Z M7 3 Q6 3 6 4 V20 Q6 21 7 21 H17 Q18 21 18 20 V4 Q18 3 17 3 Z M9 17 H15 V19 H9 Z'/>
+</svg>

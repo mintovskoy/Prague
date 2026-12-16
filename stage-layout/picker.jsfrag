@@ -1,0 +1,36 @@
+
+  pragueDockTemplate() {
+    const ru = Services.locale.appLocaleAsBCP47.startsWith("ru");
+    const side = (this.isPositionStart !== this.getWindow().RTL_UI) ? "left" : "right";
+    const edge = !this.verticalTabsEnabled && ["top","bottom"].includes(this.pragueDock)
+      ? this.pragueDock : side;
+    const title = ru ? "Положение панели" : "Panel position";
+    const names = ru
+      ? { left: "Слева", right: "Справа", top: "Сверху", bottom: "Снизу" }
+      : { left: "Left", right: "Right", top: "Top", bottom: "Bottom" };
+    const detail = ru
+      ? "Сверху и снизу вкладки идут в ряд. Журнал и другие разделы открываются сбоку."
+      : "Top and bottom use horizontal tabs. History and other tools open in a side panel.";
+    return html`
+      <fieldset class="prague-dock-picker" aria-describedby="prague-dock-note">
+        <legend>${title}</legend>
+        <div class="prague-dock-grid">
+          ${Object.entries(names).map(([id, label]) => html`
+            <label class="prague-dock-option">
+              <input type="radio" name="prague-dock" value=${id}
+                id=${"prague-dock-" + id}
+                .checked=${edge === id}
+                @change=${event => {
+                  if (event.target.checked) {
+                    this.getWindow().SidebarController.setPragueDock(id);
+                  }
+                }} />
+              <span class="prague-dock-glyph" data-edge=${id} aria-hidden="true"></span>
+              <span>${label}</span>
+            </label>
+          `)}
+        </div>
+        <div id="prague-dock-note">${detail}</div>
+      </fieldset>
+    `;
+  }

@@ -1,0 +1,20 @@
+# Prague 162.0.1, source-only Windows x64 developer build.
+mk_add_options MOZ_OBJDIR=@PRAGUE_ROOT@/obj
+ac_add_options --enable-project=browser
+ac_add_options --target=x86_64-pc-windows-msvc
+ac_add_options --enable-bootstrap
+ac_add_options --with-app-basename=Prague
+ac_add_options --with-app-name=prague
+ac_add_options --with-branding=browser/branding/prague
+ac_add_options --enable-ui-locale=ru
+ac_add_options --with-l10n-base=@PRAGUE_ROOT@/l10n
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+# Developer builds are NOT distribution builds. Never accept Mozilla product updates
+# as Prague updates. Replace this with a maintained Prague signing/update channel
+# before public use. Do not change platform verification or sandbox flags.
+ac_add_options --disable-updater
+ac_add_options --disable-maintenance-service
+ac_add_options --disable-crashreporter

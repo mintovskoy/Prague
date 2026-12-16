@@ -1,0 +1,34 @@
+/* Larger than the clipped tool group, never larger than the tab strip.
+ * Keep a native draggable area and leave the tab-search button independent. */
+:root[prague-dock="top"] #TabsToolbar #alltabs-button {
+  flex: none;
+  -moz-window-dragging: no-drag;
+}
+:root[prague-dock="top"] #TabsToolbar > #sidebar-container:not([hidden]) {
+  min-width: calc(2 * var(--prague-button) + 24px);
+  margin-inline: 3px 5px;
+  padding-inline-start: 6px;
+  background: linear-gradient(color-mix(in srgb, currentColor 18%, transparent) 0 100%)
+              left center / 1px 18px no-repeat !important;
+}
+:root[prague-dock="top"]:dir(rtl) #TabsToolbar > #sidebar-container:not([hidden]) {
+  background-position: right center !important;
+}
+@media (max-width: 640px) {
+  :root[prague-dock="top"] #TabsToolbar > #sidebar-container:not([hidden]) {
+    max-width: 29vw !important;
+    margin-inline: 1px 2px;
+    padding-inline-start: 4px;
+  }
+}
+@media (max-width: 860px) {
+  :root[prague-dock="top"][uidensity="touch"] #TabsToolbar > #sidebar-container:not([hidden]) {
+    max-width: 25vw !important;
+  }
+}
+:root:is([inDOMFullscreen], [fullscreenNavToolboxHidden])[prague-dock="bottom"] #browser > #sidebar-container {
+  display: none !important;
+}
+:root:is([inDOMFullscreen], [fullscreenNavToolboxHidden])[prague-dock="bottom"] #browser {
+  padding-block-end: 0 !important;
+}

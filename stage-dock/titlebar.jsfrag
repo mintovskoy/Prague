@@ -1,0 +1,25 @@
+    // A single native rail: nothing is cloned, so permissions, keyboard
+    // navigation, add-on actions and the panel's selected state stay intact.
+    // Insert outside the customizable target, never among draggable tab items.
+    const holder = this.sidebarContainer;
+    const strip = document.getElementById("TabsToolbar");
+    const items = strip?.querySelector(":scope > .toolbar-items");
+    const inline = docked && edge === "top" && !!items;
+    main?.toggleAttribute("prague-inline", inline);
+    const area = document.getElementById("browser");
+    const parent = inline ? strip : area;
+    const next = inline ? items.nextElementSibling :
+      document.getElementById("sidebar-launcher-splitter");
+    if (holder && parent && next && holder.parentNode !== parent &&
+        next.parentNode === parent) {
+      // A move keeps focus and avoids tearing down the live tab-strip slot.
+      if (parent.moveBefore) {
+        parent.moveBefore(holder, next);
+      } else {
+        parent.insertBefore(holder, next);
+      }
+      holder.style.removeProperty("order");
+      if (!inline) {
+        this.setPosition();
+      }
+    }

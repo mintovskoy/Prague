@@ -1,0 +1,71 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Prague private start page. Do not change which UI is shown, the search
+ * handoff, the private-window notice or its links. Match the private tab
+ * paint in browser.css so the first frame is already the correct color. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  html.private {
+    color-scheme: dark;
+    --background-color-canvas: #11191c;
+    --link-color: #a6d5cc;
+    --link-color-hover: #d5f5ee;
+    --link-color-active: #8bb9b1;
+    --focus-outline-color: #a6d5cc;
+    background: var(--background-color-canvas);
+    color: #f1f4f5;
+  }
+
+  /* Drop the stock fox-tail decoration, not the private indicator. */
+  html.private body::before {
+    background: none;
+  }
+
+  html.private .logo-and-wordmark .logo {
+    background-image: image-set(
+      url("chrome://branding/content/about-logo-private.png") 1x,
+      url("chrome://branding/content/about-logo-private@2x.png") 2x
+    );
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    inline-size: 68px;
+    block-size: 68px;
+  }
+
+  html.private .nova-tagline {
+    font-weight: var(--font-weight-semibold);
+    font-size: clamp(1.42rem, 3.2vw, 1.95rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  html.private .nova-subheader {
+    color: #bbc9cd;
+    max-inline-size: 40em;
+    text-align: center;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  html.private content-search-handoff-ui {
+    --content-search-handoff-ui-background-color: #202c30;
+    --content-search-handoff-ui-unfocused-border-color: #65777a;
+    --content-search-handoff-ui-fakefocus-border-color: var(--focus-outline-color);
+    --content-search-handoff-ui-fakefocus-box-shadow-inner: var(--focus-outline-color);
+    --content-search-handoff-ui-fakefocus-box-shadow-outer: rgb(166 213 204 / 21%);
+  }
+
+  html.private .info-border {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html.private .info {
+    background: transparent;
+    color: #b6c4c9;
+    box-shadow: none;
+  }
+}

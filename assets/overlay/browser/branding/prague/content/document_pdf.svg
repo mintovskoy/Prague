@@ -1,0 +1,11 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this file,
+   - You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width="256" height="256">
+  <path fill='#44474B' fill-rule='evenodd' d='M24 2 H76 L111 37 V116 Q111 126 101 126 H24 Q14 126 14 116 V12 Q14 2 24 2 Z'/>
+  <path fill='#F4EFE5' fill-rule='evenodd' d='M24 7 H73 V32 Q73 41 82 41 H106 V116 Q106 121 101 121 H24 Q19 121 19 116 V12 Q19 7 24 7 Z'/>
+  <path fill='#C9C7BE' fill-rule='evenodd' d='M78 11 L103 36 H82 Q78 36 78 32 Z'/>
+  <path fill='#1B1D20' fill-rule='evenodd' d='M32 18 H48 A13 13 0 0 1 48 44 H42 L50 36 C56 34 54 26 48 26 H40 V53 L32 58 Z'/>
+  <path fill='#813F3B' fill-rule='evenodd' d='M8 65 H116 Q121 65 121 70 V106 Q121 111 116 111 H8 Q3 111 3 106 V70 Q3 65 8 65 Z'/>
+  <path fill='#FFFFFF' fill-rule='evenodd' d='M18 73 H32 C48 73 48 95 32 95 H26 V103 H18 Z M26 80 V88 H32 C38 88 38 80 32 80 Z M49 73 H61 C82 73 82 103 61 103 H49 Z M57 80 V96 H61 C71 96 71 80 61 80 Z M82 73 H106 V80 H90 V86 H104 V93 H90 V103 H82 Z'/>
+</svg>

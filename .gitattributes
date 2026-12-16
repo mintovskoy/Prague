@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.bmp binary
+*.jpg binary
+*.ico binary
+# Hashes in assets/SHA256SUMS.txt refer to the exact bytes, even on Windows.
+assets/overlay/** -text
+web/package-lock.json linguist-generated=true
+docs/media/*.svg linguist-generated=true

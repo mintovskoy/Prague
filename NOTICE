@@ -1,0 +1,13 @@
+Prague is an independent project, not a product of or endorsed by Mozilla.
+
+Prague source and modifications are licensed under the Mozilla Public License
+2.0 (MPL-2.0) unless an individual file states otherwise. See LICENSE.
+Upstream code, branding templates and localization retain their notices.
+Firefox and Mozilla are trademarks of the Mozilla Foundation. This license
+does not transfer trademark rights. Keep third-party service names accurate.
+
+Source inputs and hashes: config/sources.json and docs/BUILD.md
+Mozilla source licenses: src/LICENSE and src/toolkit/content/licenses/
+At runtime: about:license and about:credits
+Firefox source: https://archive.mozilla.org/pub/firefox/releases/162.0.1/source/
+Russian localization: https://github.com/mozilla-l10n/firefox-l10n

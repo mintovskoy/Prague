@@ -1,0 +1,77 @@
+
+/* Place the real tool rail on the horizontal edge, but let native drawers
+ * use their side and splitter so wide windows do not get a shallow, full-
+ * width passwords/history pane. No content is covered by either toolbar. */
+:root[prague-dock] {
+  --prague-button: 30px;
+  --prague-rail-size: calc(var(--prague-button) + 8px);
+}
+:root[prague-dock][uidensity="compact"] { --prague-button: 26px; }
+:root[prague-dock][uidensity="touch"] { --prague-button: 38px; }
+:root[prague-dock] #sidebar-container:not([hidden]) {
+  position: absolute !important;
+  inset-inline: 0 !important;
+  inset-block: auto !important;
+  width: auto !important;
+  min-width: 0;
+  max-width: none !important;
+  height: var(--prague-rail-size);
+  box-sizing: border-box;
+  background-color: var(--toolbar-background-color);
+  z-index: var(--browser-area-z-index-sidebar);
+}
+:root[prague-dock="top"] #browser:has(> #sidebar-container:not([hidden])) {
+  padding-block-start: var(--prague-rail-size);
+}
+:root[prague-dock="bottom"] #browser:has(> #sidebar-container:not([hidden])) {
+  padding-block-end: var(--prague-rail-size);
+}
+:root[prague-dock="top"] #browser > #sidebar-container:not([hidden]) {
+  inset-block-start: 0 !important;
+  border-block-end: 1px solid var(--chrome-content-separator-color);
+}
+:root[prague-dock="bottom"] #browser > #sidebar-container:not([hidden]) {
+  inset-block-end: 0 !important;
+  border-block-start: 1px solid var(--chrome-content-separator-color);
+}
+:root[prague-dock] #sidebar-launcher-splitter { display: none; }
+:root[prague-dock] #sidebar-box { max-width: 75vw !important; }
+:root[prague-dock] #tabbrowser-tabbox:not([sidebar-panel-open]) { margin-inline: 0; }
+
+/* Windows keeps a nav-bar copy of its title controls for vertical tabs;
+ * restore that copy when the ordinary horizontal tab strip is at the foot.
+ * Leave fullscreen, toolbar customization and popups on the platform path. */
+:root[prague-dock="bottom"]:not([inFullscreen], [inDOMFullscreen], [fullscreenNavToolboxHidden], [customizing], [chromeless-window], [popup-window], [mini-window], [taskbartab]) {
+  & #navigator-toolbox:not([tabs-hidden]) > #TabsToolbar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    width: auto;
+    display: flex;
+    -moz-window-dragging: no-drag;
+    background-color: var(--toolbox-background-color, var(--toolbar-background-color));
+    border-block-start: 1px solid var(--chrome-content-separator-color);
+    padding-inline: 4px;
+  }
+  & #navigator-toolbox:not([tabs-hidden]) > #TabsToolbar > :is(.titlebar-buttonbox-container, .titlebar-spacer) {
+    display: none;
+  }
+  &[customtitlebar] #navigator-toolbox:not([tabs-hidden]) > #toolbar-menubar:is([autohide], [collapsed]) ~ #nav-bar > .titlebar-buttonbox-container {
+    display: flex;
+  }
+  &[customtitlebar] #navigator-toolbox:not([tabs-hidden]) > #nav-bar {
+    -moz-window-dragging: drag;
+    border-block-start: none;
+  }
+  &[customtitlebar] #navigator-toolbox:not([tabs-hidden]) > #nav-bar > * {
+    -moz-window-dragging: no-drag;
+  }
+  &[customtitlebar] #navigator-toolbox:not([tabs-hidden]) > #nav-bar > .titlebar-spacer[type="post-tabs"] {
+    display: flex;
+    -moz-window-dragging: drag;
+    width: 32px;
+  }
+  & #navigator-toolbox:not([tabs-hidden]) ~ #browser {
+    margin-block-end: var(--prague-strip-size, var(--tabstrip-min-height, 42px));
+  }
+}

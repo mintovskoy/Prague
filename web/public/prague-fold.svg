@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#151618"/><stop offset="1" stop-color="#596264"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1600v1000H0Z"/>
+<path fill="#101214" d="M-600 1000L20 400L950 1000Z" opacity="0.11"/>
+<path fill="none" d="M-600 1000L20 400L950 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M-455 1000L165 418L1095 1000Z" opacity="0.15"/>
+<path fill="none" d="M-455 1000L165 418L1095 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M-310 1000L310 436L1240 1000Z" opacity="0.19"/>
+<path fill="none" d="M-310 1000L310 436L1240 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M-165 1000L455 454L1385 1000Z" opacity="0.23"/>
+<path fill="none" d="M-165 1000L455 454L1385 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M-20 1000L600 472L1530 1000Z" opacity="0.27"/>
+<path fill="none" d="M-20 1000L600 472L1530 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M125 1000L745 490L1675 1000Z" opacity="0.31"/>
+<path fill="none" d="M125 1000L745 490L1675 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M270 1000L890 508L1820 1000Z" opacity="0.35"/>
+<path fill="none" d="M270 1000L890 508L1820 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M415 1000L1035 526L1965 1000Z" opacity="0.39"/>
+<path fill="none" d="M415 1000L1035 526L1965 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M560 1000L1180 544L2110 1000Z" opacity="0.43"/>
+<path fill="none" d="M560 1000L1180 544L2110 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M705 1000L1325 562L2255 1000Z" opacity="0.47"/>
+<path fill="none" d="M705 1000L1325 562L2255 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M850 1000L1470 580L2400 1000Z" opacity="0.51"/>
+<path fill="none" d="M850 1000L1470 580L2400 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+<path fill="#101214" d="M995 1000L1615 598L2545 1000Z" opacity="0.55"/>
+<path fill="none" d="M995 1000L1615 598L2545 1000Z" stroke="#e2ede9" stroke-width="1.5" opacity="0.19"/>
+</svg>

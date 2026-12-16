@@ -1,0 +1,27 @@
+/* Only complete buttons or the native More Tools menu. No blind scrolling. */
+:host([prague-docked]) .tools-and-extensions:not(.overflow-button) {
+  flex: 1 1 auto;
+  overflow: clip;
+  scroll-snap-type: none;
+}
+:host([prague-docked]) .overflow-button {
+  flex: none;
+  align-items: center;
+  overflow: visible;
+}
+:host([prague-docked]) .more-tools-button {
+  --button-outer-padding-inline: 1px !important;
+  --button-outer-padding-inline-end: 1px !important;
+  --button-outer-padding-block-start: 1px !important;
+  --button-outer-padding-block-end: 1px !important;
+  --button-outer-padding-block: 1px !important;
+  --button-border-radius: 7px;
+  --focus-outline-offset: -2px;
+  -moz-window-dragging: no-drag;
+}
+:host([prague-docked]) .more-tools-button::part(button) {
+  transform: rotate(-90deg);
+}
+:host([prague-inline]) .more-tools-button::part(button) {
+  transform: rotate(90deg);
+}

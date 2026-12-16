@@ -1,0 +1,67 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.widgets { margin-block: var(--section); display: grid; gap: 7%; grid-template-columns: .92fr 1.08fr; align-items: center }
+.choices, .choice > span, .time, .unit { display: flex; align-items: center }
+.choices { margin-top: 32px; flex-wrap: wrap; gap: 10px }
+.choice > span { gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 9px; box-shadow: inset 0 0 0 1px #414548; color: var(--soft); font-size: 15px; font-weight: 620; transition: color .22s, background .22s }
+.choice input:checked + span { color: #16241f; background: var(--mint); box-shadow: none }
+@media (hover:hover) {
+  .choice:hover input:not(:checked) + span { color: var(--paper); background: var(--surface) }
+}
+.widget-panes { display: grid; align-items: center; min-width: 0; padding: 62px 36px; min-height: 418px; border-radius: 16px; background: #212526 url('/prague-fold.svg') center / cover }
+.pane { display: none; text-align: center; justify-items: center; align-content: center; gap: 22px }
+.pane.timer,
+:is(.widgets[data-widget=clock], .widgets:has([value=clock]:checked)) .pane.clock,
+:is(.widgets[data-widget=calendar], .widgets:has([value=calendar]:checked)) .pane.calendar,
+:is(.widgets[data-widget=note], .widgets:has([value=note]:checked)) .pane.note,
+:is(.widgets[data-widget=calc], .widgets:has([value=calc]:checked)) .pane.calc,
+:is(.widgets[data-widget=units], .widgets:has([value=units]:checked)) .pane.units,
+:is(.widgets[data-widget=progress], .widgets:has([value=progress]:checked)) .pane.progress { display: grid }
+:is(.widgets[data-widget]:not([data-widget=timer]), .widgets:has([name=widget]:not([value=timer]):checked)) .pane.timer { display: none }
+.widget-model {
+  color: #f1f5f3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(100%, 355px);
+  min-height: 174px;
+  padding: 22px 24px;
+  border-radius: 23px;
+  text-align: left;
+  font-family: var(--ui);
+  font-variant-numeric: tabular-nums;
+  background: #1c2022;
+  box-shadow: 0 15px 34px -10px #060a0bbb;
+}
+.widget-label, .unit, .month, .time span, .calculation span { color: #bdc9c5; font-weight: 580; font-size: 15px }
+.widget-model b { font-weight: 600; letter-spacing: -.03em; font-size: 48px; line-height: 1.12; color: #f1f5f3 }
+.time { justify-content: space-between; gap: 12px }
+.time span { text-align: right }
+.meter { height: 5px; background: #363d40; border-radius: 4px }
+.meter::after { display: block; content: ""; width: 26.4%; background: var(--mint); height: 100%; border-radius: inherit; transform-origin: left }
+.progress .meter::after { width: 72% }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center }
+.week span { display: grid; gap: 6px; color: #b7c2be; font-size: 14px }
+.week strong { padding: 3px; border-radius: 8px; color: #f1f5f3 }
+.week span:nth-child(3) strong { background: var(--mint); color: #16241f }
+div.note { color: #f1f5f3; line-height: 1.5; margin: 14px 0 22px; font-size: 19px }
+.unit { justify-content: space-between; gap: 12px }
+.unit b { display: block; margin-top: 8px; font-size: 36px }
+.calculation { display: grid; justify-items: end }
+.pane figcaption { min-height: 4.8em; max-width: 41ch; font-size: 16px; text-wrap: balance; color: #f1f5f3 }
+@media (prefers-reduced-motion: no-preference) {
+  .widget-model { animation: arrive .35s var(--ease) }
+  .meter::after { animation: progress .65s var(--ease) }
+}
+@keyframes progress { from { transform: scaleX(.25) } }
+@media (max-width: 920px) {
+  .widget-panes { min-height: 375px; padding: 40px 26px }
+}
+@media (max-width: 560px) {
+  .choices { margin-top: 24px; gap: 8px }
+  .choice > span { padding: 8px 10px; font-size: 14px }
+  .widget-panes { padding: 32px 16px; min-height: 365px }
+  .widget-model { padding: 20px; min-height: 155px }
+  .widget-model b { font-size: 41px }
+  .unit b { font-size: 32px }
+  .pane figcaption { min-height: 6.4em; font-size: 15px }
+}

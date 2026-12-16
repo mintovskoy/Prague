@@ -1,0 +1,62 @@
+  // Horizontal launchers keep each native tool in place and delegate only
+  // non-fitting actions to the existing, localized keyboard-accessible panel.
+  // Measure the complete slot, not the shortened group: toggling the chevron
+  // must not introduce a second, narrower breakpoint on the way back.
+  _syncPragueOverflow() {
+    const group = this.buttonGroup;
+    const row = this.buttonsWrapper;
+    if (!this.isConnected || !this.hasAttribute("prague-docked") ||
+        !row?.clientWidth || !group || !this.customizeButton) {
+      return;
+    }
+    const buttons = Array.from(group.children).filter(b => b.hasAttribute("view"));
+    const list = document.getElementById("tools-overflow-list");
+    const space = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const gap = parseFloat(getComputedStyle(group).columnGap) || 0;
+    const slot = row.clientWidth - this.customizeButton.parentNode.getBoundingClientRect().width - space;
+    const sizes = buttons.map(button => button.getBoundingClientRect().width);
+    const needed = sizes.reduce((n, w) => n + w + gap, -gap);
+    const overflow = needed > slot + 0.5;
+    const budget = overflow ? slot - this.customizeButton.getBoundingClientRect().width - space : slot;
+    let width = -gap;
+    const hidden = [];
+    let firstVisible;
+    buttons.forEach((button, index) => {
+      width += sizes[index] + gap;
+      const beyond = overflow && width > budget + 0.5;
+      if (beyond) {
+        hidden.push(button.getAttribute("view"));
+      } else {
+        firstVisible ??= button;
+      }
+      button.style.visibility = beyond ? "hidden" : "";
+    });
+    if (group.activeChild?.style.visibility === "hidden" && firstVisible) {
+      group.activeChild = firstVisible;
+    }
+    const previous = Array.from(list.children, el => el.getAttribute("view"));
+    if (hidden.length !== previous.length ||
+        hidden.some((view, i) => view !== previous[i])) {
+      if (this.isOverflowMenuOpen) {
+        this._toolsOverflowMenu.hidePopup();
+      }
+      list.replaceChildren(...hidden.map(view => this.createCopyButton(view)).filter(Boolean));
+    }
+    this.shouldShowOverflowButton = !!list.childElementCount;
+  }
+
+  _stopPragueOverflow() {
+    if (!this._pragueResize) {
+      return;
+    }
+    this._pragueResize.disconnect();
+    this._pragueResize = null;
+    if (this.isOverflowMenuOpen) {
+      this._toolsOverflowMenu.hidePopup();
+    }
+    for (const button of this.allButtons) {
+      button.style.removeProperty("visibility");
+    }
+    document.getElementById("tools-overflow-list")?.replaceChildren();
+    this.shouldShowOverflowButton = false;
+  }

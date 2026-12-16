@@ -1,0 +1,73 @@
+
+/* The same native, focusable tools work at all four edges. */
+:host([prague-docked]) {
+  min-width: 0;
+  width: 100%;
+  --button-size-icon: var(--prague-button, 30px);
+  --button-min-height: var(--button-size-icon);
+}
+:host([prague-docked]) .wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding-inline: 5px;
+}
+:host([prague-docked]) .buttons-wrapper {
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  gap: 6px;
+}
+:host([prague-docked]) .actions-list {
+  align-items: center;
+  flex-direction: row;
+  min-height: 0;
+  min-width: 0;
+  gap: 2px;
+  padding: 0;
+}
+:host([prague-docked]) .tools-and-extensions {
+  overflow: auto hidden;
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+}
+:host([prague-docked]) .bottom-actions {
+  align-self: center;
+  margin-inline-start: auto;
+  flex: none;
+  border-inline-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  padding-inline-start: 6px;
+}
+:host([prague-docked]) .actions-list > moz-button[view] {
+  flex: none;
+  --button-outer-padding-inline: 1px;
+  --button-outer-padding-inline-end: 1px;
+  --button-outer-padding-block-start: 1px;
+  --button-outer-padding-block-end: 1px;
+  --button-outer-padding-block: 1px;
+  --button-border-radius: 7px;
+  --focus-outline-offset: -2px;
+}
+
+/* Native view buttons drop their ghost type while selected. Let the icon
+ * follow its own text colour rather than the inactive toolbar's fill. */
+.actions-list > moz-button[view][type="icon"] {
+  --button-icon-fill: currentColor;
+  @media (forced-colors: none) {
+    --button-background-color-selected: light-dark(#25443c, #c9ded7);
+    --button-background-color-hover: light-dark(#35574e, #e0efe9);
+    --button-background-color-active: light-dark(#19342c, #b5cec5);
+    --button-text-color-selected: light-dark(#f7fcfb, #10211d);
+    --button-text-color-hover: var(--button-text-color-selected);
+    --button-text-color-active: var(--button-text-color-selected);
+    --button-border-color-selected: transparent;
+    --button-border-color-hover: transparent;
+    --button-border-color-active: transparent;
+  }
+}

@@ -1,0 +1,56 @@
+/* Native tab toolbar: a compact action group between the list-all-tabs item
+ * and the window controls. The browser's own buttons retain their hit boxes.
+ * Use intrinsic size for pinned tools, and leave the strip room to overflow. */
+:root[prague-dock="top"] #TabsToolbar > #sidebar-container:not([hidden]) {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  position: static !important;
+  box-sizing: border-box;
+  -moz-window-dragging: no-drag;
+  order: 0 !important;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: max-content !important;
+  max-width: min(36vw, 470px) !important;
+  margin-inline: 4px 0;
+  background: transparent !important;
+  padding: 0;
+  color: inherit;
+}
+:root[prague-dock="top"] #TabsToolbar > #sidebar-container * {
+  -moz-window-dragging: no-drag;
+}
+@media (max-width: 860px) {
+  :root[prague-dock="top"]:not([uidensity="touch"]) { --prague-button: 26px; }
+}
+
+/* Keep a meaningful drag area at normal sizes. At the platform minimum,
+ * trim decorative spacers before taking any room from the actual tabs. */
+@media (max-width: 640px) {
+  :root[prague-dock="top"] #TabsToolbar > .titlebar-spacer[type="pre-tabs"] {
+    width: 10px !important;
+    min-width: 10px !important;
+    max-width: 10px !important;
+  }
+  :root[prague-dock="top"] #TabsToolbar-customization-target > toolbarspring {
+    min-width: 4px !important;
+    max-width: 4px !important;
+  }
+  :root[prague-dock="top"]:not([uidensity="touch"]) #TabsToolbar {
+    --prague-button: 22px;
+  }
+}
+
+/* Do not spend a whole row on a first-run import shortcut. The native
+ * import command is still available via the Bookmarks manager, and adding
+ * a bookmark or another control restores the user's toolbar automatically. */
+:root[prague-dock="top"]:not([customizing]) #PersonalToolbar:has(> #personal-bookmarks):not(:has(#PlacesToolbarItems > .bookmark-item)):not(:has(> :not(#import-button, #personal-bookmarks, #personal-toolbar-empty, toolbartabstop, toolbarseparator, [hidden]))) {
+  min-height: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  overflow: hidden;
+  visibility: hidden !important;
+}

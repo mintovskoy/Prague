@@ -1,0 +1,70 @@
+
+  // Prague: the live tool rail remains a single sidebar-main. The tab strip
+  // stays in its own native area so keyboard navigation, pinned tabs, drag
+  // and drop, session restore and browser customizations remain Gecko-owned.
+  _syncPragueDock() {
+    const root = document.documentElement;
+    const edge = this._pragueDockEdge;
+    const docked = this.sidebarRevampEnabled && !this.inSingleTabWindow &&
+      !BrowserHandler.kiosk && (edge === "top" || edge === "bottom") &&
+      !Services.prefs.getBoolPref("sidebar.verticalTabs", false);
+    const main = this.sidebarMain;
+    if (docked) {
+      root.setAttribute("prague-dock", edge);
+    } else {
+      root.removeAttribute("prague-dock");
+    }
+    main?.toggleAttribute("prague-docked", docked);
+    main?.requestUpdate?.();
+    if (docked && edge === "bottom") {
+      if (!this._pragueStripObserver) {
+        this._pragueStripObserver = new ResizeObserver(([entry]) => {
+          // Use the measured strip, including its border, for compact, touch
+          // and fractional-DPI profiles. Never resize the observed node.
+          const height = entry.borderBoxSize[0]?.blockSize;
+          if (height && root.getAttribute("prague-dock") === "bottom") {
+            root.style.setProperty("--prague-strip-size", height + "px");
+          }
+        });
+        this._pragueStripObserver.observe(document.getElementById("TabsToolbar"));
+      }
+    } else {
+      this._pragueStripObserver?.disconnect();
+      this._pragueStripObserver = null;
+      root.style.removeProperty("--prague-strip-size");
+    }
+  },
+
+  setPragueDock(edge) {
+    if (!["left", "right", "top", "bottom"].includes(edge) ||
+        this.inSingleTabWindow || !this.sidebarRevampEnabled) {
+      return;
+    }
+    const horizontal = edge === "top" || edge === "bottom";
+    const wasHorizontal = !!document.documentElement.hasAttribute("prague-dock");
+    const prefs = Services.prefs;
+    const dockPref = "prague.sidebar.dock";
+    const restorePref = "prague.sidebar.restoreVertical";
+    if (horizontal) {
+      if (!wasHorizontal) {
+        prefs.setBoolPref(restorePref, this.sidebarVerticalTabsEnabled);
+      }
+      if (this.sidebarVerticalTabsEnabled) {
+        prefs.setBoolPref("sidebar.verticalTabs", false);
+      }
+      if (this.sidebarRevampVisibility === "hide-launcher") {
+        prefs.setStringPref(this.VISIBILITY_PREF, "hide-on-close");
+      }
+      prefs.setStringPref(dockPref, edge);
+      this._state.userLauncherVisible = true;
+    } else {
+      prefs.clearUserPref(dockPref);
+      prefs.setBoolPref(this.POSITION_START_PREF, (edge === "left") !== RTL_UI);
+      if (wasHorizontal && prefs.getBoolPref(restorePref, false)) {
+        prefs.setBoolPref("sidebar.verticalTabs", true);
+      }
+      prefs.clearUserPref(restorePref);
+      this._state.userLauncherVisible = true;
+    }
+    this.updateToolbarButton();
+  },

@@ -1,0 +1,595 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this file,
+ * You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* The centre belongs to the *actual tab*, independent of window chrome,
+   sidebar, number of selected cards, and the story grid's column rounding. */
+#root {
+  --pg-soft: light-dark(#56635f, #acb8b4);
+  --pg-surface: light-dark(#fff, #1c2022);
+  --pg-border: light-dark(#d7ddda, #363d40);
+  --pg-ink: light-dark(#18241f, #f1f5f3);
+  --pg-hover: light-dark(#e4ece9, #343c3d);
+  --pg-on: light-dark(#26483d, #c6ded2);
+  --pg-on-ink: light-dark(white, #16241f);
+  --pg-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+#root .nova-outer-wrapper {
+  --pg-gap: clamp(22px, 3.4vh, 34px);
+  --pg-size: 820px;
+  --pg-padding: 17px;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: clamp(44px, 7vh, 76px) clamp(14px, 3vw, 42px);
+  box-sizing: border-box;
+}
+#root .nova-outer-wrapper[data-pg-density=compact] {
+  --pg-gap: 15px; --pg-size: 736px; --pg-padding: 12px;
+}
+#root .nova-outer-wrapper[data-pg-density=airy] {
+  --pg-gap: 42px; --pg-size: 896px; --pg-padding: 21px;
+}
+#root .nova-outer-wrapper > .container.nova-enabled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0;
+  gap: 0;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+#root .container.nova-enabled > .sidebar-inline-start:empty,
+#root .container.nova-enabled > .sidebar-inline-end:empty {display: none}
+#root .container.nova-enabled > .sidebar-inline-end:not(:empty) {
+  grid-template-rows: repeat(2, var(--row-height));
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-block-end: var(--pg-gap);
+}
+#root .container.nova-enabled > .content-main {
+  display: contents;
+}
+#root .container.nova-enabled > .content-main > :is(.content, .content-full-width) {
+  inline-size: 100%;
+  max-inline-size: var(--content-max-width);
+  min-inline-size: 0;
+  margin: 0 auto;
+  padding: 0;
+  align-self: center;
+}
+#root .container.nova-enabled > .content-main > .content:not(:empty),
+#root .container.nova-enabled > .content-main > .content-full-width:has(.widgets-section-container, .layout-content-column.has-feed, .layout-highlights-column) {
+  margin-block-start: var(--pg-gap);
+}
+#root .pg-home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pg-gap);
+  align-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--pg-font);
+}
+#root .pg-home:empty {display: none}
+#root .nova-enabled .content-main .pg-home .logo-and-wordmark-wrapper,
+#root .pg-home .logo-and-wordmark {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.5vw, 15px);
+  inline-size: fit-content;
+  block-size: auto;
+  margin: 0;
+  padding: 0;
+  max-inline-size: 100%;
+}
+#root .pg-home .logo-and-wordmark .logo {
+  display: block !important;
+  margin: 0;
+  padding: 0;
+  inline-size: clamp(42px, 7.8vw, 62px);
+  block-size: clamp(42px, 7.8vw, 62px);
+  background: url("chrome://branding/content/about-logo.svg") center / contain no-repeat;
+}
+#root .pg-home .logo-and-wordmark .wordmark {
+  display: block !important;
+  margin: 0;
+  padding: 0 3px 3px 0;
+  inline-size: auto;
+  block-size: auto;
+  background: none;
+  mask: none;
+  font: 600 clamp(32px, 6vw, 48px)/1.15 "Segoe UI Variable Display", var(--pg-font);
+  letter-spacing: -.048em;
+  color: inherit;
+}
+#root .pg-home .wordmark::before { content: "Prague"; }
+#root .pg-home .sticky-search-sentinel, #root .nova-outer-wrapper.stuck-search::before {display: none}
+#root .pg-home .search-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative !important;
+  inset: auto;
+  inline-size: 100%;
+  max-inline-size: 650px;
+  min-inline-size: 0;
+  block-size: auto;
+  margin: 0;
+  padding: 0;
+}
+#root .pg-home[data-pg-wide=true] .search-wrapper {max-inline-size: var(--pg-size)}
+#root .nova-enabled .content-main .pg-home .search-wrapper .search-inner-wrapper {
+  inline-size: 100%;
+  flex: 1;
+  max-inline-size: none;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  min-block-size: 52px;
+}
+#root .pg-home .search-wrapper content-search-handoff-ui {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 52px;
+  font-family: var(--pg-font);
+}
+#root .pg-home .search-wrapper::before {display: none}
+#prague-deck {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  inline-size: 100%;
+  max-inline-size: var(--pg-size);
+  color: var(--pg-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+#prague-deck .pg-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1 1 222px;
+  min-inline-size: 0;
+  max-inline-size: 310px;
+  padding: var(--pg-padding);
+  border-radius: 19px;
+  box-sizing: border-box;
+  border: 1px solid var(--pg-border);
+  background: var(--pg-surface);
+  box-shadow: 0 3px 12px #00000009;
+  container-type: inline-size;
+  container-name: prague-card;
+}
+#prague-deck .pg-card.pg-week {flex-grow: 1; max-inline-size: 310px}
+#prague-deck .pg-row, #prague-deck .pg-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#prague-deck .pg-row {
+  color: var(--pg-soft);
+  font-size: 13px;
+  font-weight: 550;
+  min-block-size: 28px;
+}
+#prague-deck .pg-clock-body time, #prague-deck .pg-focus time {
+  font: 550 35px/1.15 "Segoe UI Variable Display", var(--pg-font);
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+#prague-deck .pg-clock-body time small {font-size: 13px; letter-spacing: normal; margin-inline-start: 5px}
+#prague-deck .pg-date {color: var(--pg-soft); font-size: 13px; margin-block-start: 4px}
+#prague-deck .pg-dial {inline-size: 59px; block-size: 59px; color: var(--pg-on)}
+#prague-deck .pg-dates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  margin-inline: -5px;
+}
+#prague-deck .pg-dates time {display: grid; gap: 7px; place-items: center}
+#prague-deck .pg-dates time span {text-transform: uppercase; font-size: 10.5px; color: var(--pg-soft); letter-spacing: .02em}
+#prague-deck .pg-dates b {
+  display: grid;
+  place-items: center;
+  inline-size: 27px;
+  block-size: 27px;
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 9px;
+}
+#prague-deck .pg-dates [aria-current=date] b {background: var(--pg-on); color: var(--pg-on-ink)}
+#prague-deck .pg-focus progress {
+  appearance: none;
+  background: var(--pg-hover);
+  border: 0;
+  block-size: 3px;
+  inline-size: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+}
+#prague-deck .pg-focus progress::-moz-progress-bar {background: var(--pg-on)}
+#root :is(#prague-deck,#prague-layout) :is(button,select) {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  cursor: pointer;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border-radius: 8px;
+  transition: background-color .13s ease;
+}
+#root :is(#prague-deck,#prague-layout) :is(button,select):not(:disabled):hover {background: var(--pg-hover)}
+#root :is(#prague-deck,#prague-layout) :is(button,select):disabled {cursor: default; opacity: .45}
+#root :is(#prague-deck,#prague-layout) :is(button,select,input,summary):focus-visible {outline: 2px solid var(--pg-on); outline-offset: 2px}
+#root :is(#prague-deck,#prague-layout) .pg-actions {display: inline-flex; gap: 3px; align-items: center}
+#root :is(#prague-deck,#prague-layout) .pg-action {
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  inline-size: 27px;
+  block-size: 28px;
+}
+#root #prague-deck button.pg-month {text-align: start; padding: 3px; margin-inline-start: -3px}
+#root #prague-deck .pg-month::first-letter {text-transform: uppercase}
+#root #prague-deck .pg-action.pg-primary {background: var(--pg-on); color: var(--pg-on-ink); inline-size: 35px; block-size: 35px; border-radius: 50%}
+#root #prague-deck .pg-primary:not(:disabled):hover {background: var(--pg-ink); color: var(--pg-surface)}
+#root #prague-deck select {padding: 3px 1px 3px 6px; font-size: 12px; background-color: var(--pg-hover)}
+#root :is(#prague-deck,#prague-layout) option {color: var(--pg-ink); background-color: var(--pg-surface)}
+
+
+#root #prague-layout {
+  display: grid;
+  gap: 4px;
+  font: 14px/1.35 var(--pg-font);
+  color: var(--pg-ink);
+  margin-block: 6px 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--pg-surface);
+  border: 1px solid var(--pg-border);
+}
+#root #prague-layout h2 {font-size: 15px; font-weight: 620; margin: 0 0 4px}
+#prague-layout .pg-pick, #prague-layout .pg-field, #prague-layout .pg-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 32px;
+  min-inline-size: 0;
+}
+#prague-layout .pg-pick > svg {color: var(--pg-soft); flex: none}
+#root #prague-layout .pg-field select {
+  font-size: 13px;
+  max-inline-size: 56%;
+  padding: 4px 6px;
+  background: var(--pg-hover);
+}
+#prague-layout .pg-note {font-size: 12px; color: var(--pg-soft)}
+#prague-layout .pg-switch {cursor: pointer; flex: 1}
+#prague-layout .pg-switch input {
+  flex: none;
+  appearance: none;
+  cursor: pointer;
+  display: grid;
+  align-items: center;
+  inline-size: 33px;
+  block-size: 19px;
+  background: var(--pg-soft);
+  border-radius: 99px;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  box-sizing: border-box;
+}
+#prague-layout .pg-switch input::before {
+  content: "";
+  display: block;
+  inline-size: 13px;
+  block-size: 13px;
+  border-radius: 50%;
+  background: var(--pg-surface);
+  transition: translate .14s ease;
+}
+#prague-layout .pg-switch input:checked {background: var(--pg-on)}
+#prague-layout .pg-switch input:checked::before {translate: 14px; background: var(--pg-on-ink)}
+#prague-layout .pg-time-settings, #prague-layout details {
+  padding-block-start: 6px;
+  margin-block-start: 4px;
+  border-block-start: 1px solid var(--pg-border);
+}
+#prague-layout summary {font-weight: 550; cursor: pointer; padding: 5px 0}
+#root #prague-layout button.pg-defaults {display: inline-flex; align-items: center; gap: 7px; padding: 5px 7px; margin-block-start: 6px; color: var(--pg-soft); font-size: 13px}
+
+/* The native opt-in feed still owns lists, history, privacy and third-party
+   cards. Size the row to what is actually enabled; no phantom fourth slot. */
+#root .nova-enabled .widgets-section-container {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0 auto;
+}
+#root .nova-enabled .widgets-section-container .widgets-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-medium);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+#root .nova-enabled .widgets-container > :is(.widget-wrapper, .widgets-add-button, .widgets-row-ad-cell) {
+  flex: 0 1 calc(4 * var(--col-width) + 3 * var(--space-medium));
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: calc(2 * var(--row-height) + var(--space-medium));
+}
+#root .nova-enabled .widgets-container > .large-widget {
+  block-size: calc(4 * var(--row-height) + 3 * var(--space-medium));
+}
+#root .nova-enabled .widget-wrapper :is(.newtab-widget, .widget) {
+  border-radius: 18px;
+  border-color: var(--pg-border);
+  background-color: var(--pg-surface);
+  color: var(--pg-ink);
+  box-shadow: 0 3px 12px #00000009;
+}
+#root .nova-enabled .widgets-section-container:not(:has(.widget-wrapper, .widgets-add-button, .widgets-row-ad-cell)) {display: none}
+#root .nova-enabled .widgets-title-container {margin-inline: auto; inline-size: 100%}
+#root .nova-enabled .widgets-section-container:has(.widget-wrapper:only-child) .widgets-title-container {max-inline-size: calc(4 * var(--col-width) + 3 * var(--space-medium))}
+#root .nova-enabled .widgets-section-container:has(.widget-wrapper:nth-last-child(2):first-child) .widgets-title-container {max-inline-size: calc(8 * var(--col-width) + 7 * var(--space-medium))}
+#root .nova-enabled .widgets-section-container:has(.widget-wrapper:nth-last-child(3):first-child) .widgets-title-container {max-inline-size: calc(12 * var(--col-width) + 11 * var(--space-medium))}
+@container prague-card (width < 194px) {
+  #prague-deck .pg-dial {inline-size: 44px; block-size: 44px}
+  #prague-deck .pg-clock-body time, #prague-deck .pg-focus time {font-size: 28px}
+  #prague-deck .pg-dates b {inline-size: 22px; block-size: 25px; font-size: 12px}
+  #prague-deck .pg-row {font-size: 12px}
+  #root #prague-deck .pg-week .pg-action {inline-size: 21px}
+}
+@container prague-card (width < 149px) {
+  #prague-deck .pg-dial {display: none}
+  #prague-deck .pg-split, #prague-deck .pg-row {flex-wrap: wrap}
+  #prague-deck .pg-dates b {inline-size: 18px}
+  #prague-deck .pg-dates time span {font-size: 9px}
+}
+@media (max-width: 790px) {
+  #root .nova-outer-wrapper {--pg-padding: 12px}
+  #prague-deck {gap: 9px}
+  #prague-deck .pg-card {flex-basis: 165px; padding: 11px}
+}
+@media (max-width: 554px) {
+  #prague-deck .pg-card {flex-basis: 220px}
+  #root .nova-outer-wrapper {padding-inline: 12px}
+  #root .container.nova-enabled > .content-main > .content-full-width {grid-template-columns: minmax(0, 1fr)}
+  #root .nova-enabled .content-main .pg-home .search-wrapper .search-inner-wrapper {min-block-size: 46px}
+  #root .pg-home .search-wrapper content-search-handoff-ui {block-size: 46px}
+}
+@media (max-height: 560px) {
+  #root .nova-outer-wrapper {--pg-gap: 17px; padding-block: 46px}
+  #root .pg-home .logo-and-wordmark .logo {inline-size: 44px; block-size: 44px}
+  #root .pg-home .logo-and-wordmark .wordmark {font-size: 34px}
+}
+@media (prefers-reduced-motion: reduce) {
+  #root :is(#prague-deck,#prague-layout) :is(button,select), #prague-layout .pg-switch input::before {transition: none}
+}
+@media (forced-colors: active) {
+  #root {--pg-border: CanvasText; --pg-ink: CanvasText; --pg-soft: CanvasText; --pg-surface: Canvas}
+  #root #prague-layout .pg-switch input {appearance: auto}
+  #prague-layout .pg-switch input::before {display: none}
+  #prague-deck .pg-dates [aria-current=date] b {outline: 2px solid Highlight}
+}
+
+
+/* New-tab accents are independent of the browser's built-in theme artwork.
+   Leave Windows High Contrast and forced colors entirely to the platform. */
+@media (forced-colors: none) {
+  :root, #root, #root .customize-menu, #root .customize-menu-content, #root .wallpapers-section {
+    --focus-outline-color: light-dark(#274e42, #bcdbcb);
+    --color-accent-primary: light-dark(#325e50, #bcdbcb);
+    --color-accent-primary-hover: light-dark(#1f433a, #d9eee5);
+    --color-accent-primary-active: light-dark(#1a322c, #b1cbbe);
+    --color-accent-primary-foreground: light-dark(#fff, #17271f);
+    --link-color: light-dark(#285446, #b9d8c9);
+    --link-color-hover: light-dark(#1b4136, #d9eee5);
+    --link-color-active: light-dark(#182e28, #adcaba);
+    --newtab-primary-action-background: light-dark(#33594e, #bdd8cb);
+    --newtab-primary-action-background-hover: light-dark(#244337, #d9eee5);
+    --newtab-wordmark-color: light-dark(#1b2422, #f2f6f4);
+    accent-color: light-dark(#33594e, #bdd8cb);
+  }
+  #root .pg-home .logo-and-wordmark .wordmark {color: var(--pg-ink)}
+  .lightWallpaper #root .pg-home .logo-and-wordmark .wordmark {color:#172622; text-shadow:0 1px 8px #ffffff26}
+  .darkWallpaper #root .pg-home .logo-and-wordmark .wordmark {color:#f5f8f6; text-shadow:0 1px 8px #0004}
+}
+
+
+/* Small cards share one palette and adapt without shrinking inputs or cutting off values. */
+#prague-deck[data-pg-columns="1"] {max-inline-size: 310px}
+#prague-deck[data-pg-columns="2"] {max-inline-size: 632px}
+#prague-deck[data-pg-curves=square] .pg-card {border-radius: 4px}
+#prague-deck[data-pg-curves=round] .pg-card {border-radius: 29px}
+#prague-deck .pg-card {flex-basis: min(100%, max(205px, calc((100% - 24px) / 3))); min-block-size: 136px}
+#prague-deck[data-pg-columns="2"] .pg-card {flex-basis: min(100%, max(205px, calc((100% - 12px) / 2)))}
+#prague-deck .pg-card:is(.pg-calc,.pg-notes,.pg-units) {gap: 6px}
+#root #prague-deck :is(textarea,input[type=text]) {
+  display: block;
+  box-sizing: border-box;
+  font: 14px/1.35 var(--pg-font);
+  min-inline-size: 0;
+  inline-size: 100%;
+  color: var(--pg-ink);
+  caret-color: var(--pg-on);
+  accent-color: var(--pg-on);
+  border-radius: 8px;
+  border: 1px solid var(--pg-border);
+  background: color-mix(in srgb, var(--pg-surface) 50%, var(--pg-hover));
+  margin: 0;
+  padding: 6px 9px;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pg-soft) transparent;
+}
+#root #prague-deck :is(textarea,input[type=text])::placeholder {color: var(--pg-soft);opacity: 1}
+#root #prague-deck textarea:focus-visible {outline: 2px solid var(--pg-on);outline-offset: 2px}
+#root #prague-deck :is(.pg-notes,.pg-progress,.pg-units) small {font-size: 12px;color: var(--pg-soft);font-weight: 450}
+#prague-deck output {font-size: 21px;font-weight: 550;overflow-wrap: anywhere;line-height: 1.27;letter-spacing: -.02em}
+#prague-deck .pg-progress b {font-size: 28px;font-weight: 550;letter-spacing: -.04em}
+#prague-deck .pg-progress small {text-transform: capitalize}
+#prague-deck .pg-progress progress {
+  appearance: none;
+  background: var(--pg-hover);
+  border: none;
+  inline-size: 100%;
+  block-size: 7px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+#prague-deck .pg-progress progress::-moz-progress-bar {background: var(--pg-on)}
+#prague-deck .pg-progress .pg-split {flex-wrap: wrap}
+#root #prague-layout .pg-pick {min-block-size: 36px}
+#root #prague-layout .pg-pick .pg-actions {flex: none}
+#root #prague-layout .pg-switch {overflow-wrap: anywhere}
+@container prague-card (width < 210px) {
+  #prague-deck output {font-size: 17px}
+  #prague-deck .pg-progress b {font-size: 23px}
+  #root #prague-deck .pg-notes small {font-size: 11px}
+}
+@media (max-width: 790px) {
+  #prague-deck .pg-card {flex-basis: min(100%, max(176px, calc((100% - 18px) / 3)))}
+  #prague-deck[data-pg-columns="2"] .pg-card {flex-basis: min(100%, max(176px, calc((100% - 9px) / 2)))}
+}
+@media (forced-colors:none) {
+  #prague-deck[data-pg-tone=mono] {
+    --pg-surface: light-dark(#fafafa,#202124);
+    --pg-soft: light-dark(#545559,#b1b4bc);
+    --pg-hover: light-dark(#ececef,#36383e);
+    --pg-border: light-dark(#d6d8da,#414348);
+    --pg-ink: light-dark(#16181b,#f4f5f7);
+    --pg-on: light-dark(#2d3035,#eaebed);
+    --pg-on-ink: light-dark(#fff,#202124);
+  }
+  #prague-deck[data-pg-tone=sky] {
+    --pg-surface: light-dark(#f8fbff,#1a222d);
+    --pg-soft: light-dark(#485c73,#b1c3d8);
+    --pg-hover: light-dark(#e0ebfa,#2b3949);
+    --pg-border: light-dark(#cedcec,#33465b);
+    --pg-ink: light-dark(#122842,#e8f2ff);
+    --pg-on: light-dark(#294e78,#b7d8ff);
+    --pg-on-ink: light-dark(#fff,#16283b);
+  }
+  #prague-deck[data-pg-tone=sand] {
+    --pg-surface: light-dark(#fffaf1,#28241f);
+    --pg-soft: light-dark(#645641,#c9bba8);
+    --pg-hover: light-dark(#f1e7d8,#40392f);
+    --pg-border: light-dark(#e1d6c2,#4c4337);
+    --pg-ink: light-dark(#2a2118,#fff6ea);
+    --pg-on: light-dark(#644726,#ebcea8);
+    --pg-on-ink: light-dark(#fff,#291b0e);
+  }
+}
+
+/* Compact triggers keep room for card actions. The menu itself lives in the
+   top layer and can be wider than a tile, even in the densest layout. */
+#prague-deck .pg-picker {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+#prague-deck .pg-picker select {max-inline-size: 100%}
+#prague-deck .pg-trigger {display: none}
+@supports selector(:popover-open) {
+  @media (forced-colors: none) {
+    #root #prague-deck .pg-picker > select {display: none}
+    #prague-deck .pg-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-block-size: 28px;
+      box-sizing: border-box;
+      padding: 4px 7px 4px 9px;
+      background: color-mix(in srgb, var(--pg-hover) 65%, var(--pg-surface));
+      border: 1px solid var(--pg-border);
+      border-radius: 8px;
+      color: var(--pg-ink);
+      font: 500 12px/1.4 var(--pg-font);
+      cursor: pointer;
+      user-select: none;
+    }
+  }
+}
+#prague-deck .pg-trigger > span {overflow-wrap: anywhere}
+#prague-deck .pg-trigger > svg {flex: none; width: 14px; height: 14px; color: var(--pg-soft)}
+#prague-deck .pg-trigger[aria-disabled=true] {opacity: .55; cursor: default}
+#prague-deck .pg-trigger[aria-disabled=false]:hover,
+#prague-deck .pg-trigger[aria-expanded=true] {background: var(--pg-hover); border-color: var(--pg-soft)}
+#prague-deck .pg-trigger[aria-expanded=true] > svg {transform: rotate(180deg)}
+#prague-deck .pg-trigger:focus-visible {outline: 2px solid var(--pg-on); outline-offset: 2px}
+#prague-deck .pg-menu {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px;
+  inline-size: 136px;
+  max-inline-size: calc(100vw - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pg-soft) transparent;
+  background: var(--pg-surface);
+  color: var(--pg-ink);
+  border: 1px solid var(--pg-border);
+  border-radius: 13px;
+  box-shadow: 0 2px 6px #0001, 0 10px 26px #0003;
+  font: 450 13px/1.4 var(--pg-font);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  user-select: none;
+}
+#prague-deck .pg-units .pg-menu {inline-size: 216px}
+#prague-deck .pg-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-block-size: 34px;
+  padding: 6px 9px;
+  gap: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#prague-deck .pg-option > svg {flex: none; color: var(--pg-on); stroke-width: 2.2}
+#prague-deck .pg-option[aria-selected=true] {font-weight: 600; color: var(--pg-on)}
+#prague-deck .pg-option[data-active=true] {background: color-mix(in srgb, var(--pg-hover) 78%, var(--pg-surface))}
+#prague-deck .pg-option:hover {background: var(--pg-hover)}
+#prague-deck .pg-pair {
+  display: grid;
+  inline-size: calc(100% - 22px);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+#prague-deck .pg-pair > :nth-child(2) {color: var(--pg-soft)}
+#prague-deck[data-pg-curves=square] :is(.pg-trigger,.pg-menu,.pg-option) {border-radius: 4px}
+#prague-deck[data-pg-curves=round] .pg-menu {border-radius: 18px}
+#prague-deck[data-pg-curves=round] :is(.pg-trigger,.pg-option) {border-radius: 14px}
+@container prague-card (width < 180px) {
+  #prague-deck .pg-trigger {padding-inline: 6px 4px; gap: 3px}
+}

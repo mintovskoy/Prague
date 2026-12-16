@@ -1,0 +1,4 @@
+user_pref("sidebar.verticalTabs", false);
+user_pref("prague.sidebar.dock", "top");
+user_pref("prague.sidebar.restoreVertical", true);
+user_pref("sidebar.main.tools", "opentabs,bookmarks,aichat,history,passwords,resourcemonitor");
