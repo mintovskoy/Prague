@@ -7,7 +7,7 @@ h1 span{display:block;margin:24px 0 0 .32em;font-size:clamp(1.5rem,2.15vw,2.1rem
 .city-photo,.city::before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 .city-photo{object-fit:cover;object-position:50% 60%;filter:grayscale(1);opacity:.46}
 .city::before{content:"";z-index:-1;background:linear-gradient(var(--ink),rgba(13,15,16,.55) 13%,transparent 35%,rgba(13,15,16,.17) 64%,var(--ink) 96%)}
-.edge{width:min(1050px,78%);margin:0 auto;display:flex;flex-wrap:wrap;position:relative;gap:6px;align-items:center;justify-content:center}
+.edge{display:flex;flex-wrap:wrap;position:relative;gap:6px;align-items:center;justify-content:center}
 .edge strong,.edge label{font-size:.91rem;font-weight:600}
 .edge strong{margin-right:12px;color:var(--muted)}
 .edge label{color:#bdc7c4;display:flex;gap:8px;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border-radius:10px}
@@ -24,11 +24,11 @@ h1 span{display:block;margin:24px 0 0 .32em;font-size:clamp(1.5rem,2.15vw,2.1rem
   --prague-secondary:#bfc4cb;
   --prague-keyline:#d2dae2;
   --prague-outer-radius:9px;
-  --prague-side:clamp(111px,16.6%,176px);
-  --prague-row:39px;
+  --prague-side:clamp(164px,16.667%,240px);
+  --prague-row:40px;
   width:100%;
   min-height:235px;
-  aspect-ratio:16/8.2;
+  aspect-ratio:16/10;
   margin-top:14px;
   display:grid;
   grid-template:"strip" var(--prague-row) "nav" var(--prague-row) "tab" 1fr/minmax(0,1fr);
@@ -42,13 +42,13 @@ h1 span{display:block;margin:24px 0 0 .32em;font-size:clamp(1.5rem,2.15vw,2.1rem
 }
 #left:checked~.browser-demo{grid-template:"nav nav" var(--prague-row) "strip tab" 1fr/var(--prague-side) minmax(0,1fr)}
 #right:checked~.browser-demo{grid-template:"nav nav" var(--prague-row) "tab strip" 1fr/minmax(0,1fr) var(--prague-side)}
-#bottom:checked~.browser-demo{grid-template:"nav" var(--prague-row) "tab" 1fr "strip" var(--prague-row)/minmax(0,1fr)}
-.demo-tab-strip,.demo-nav,.demo-tab,.demo-add,.prague-glyphs,.demo-address{display:flex;align-items:center}
+#bottom:checked~.browser-demo{grid-template:"nav" var(--prague-row) "tab" 1fr "strip" calc(2 * var(--prague-row))/minmax(0,1fr)}
+.demo-tab-strip,.demo-nav,.demo-tab,.demo-add,.prague-glyphs,.demo-tools,.demo-address{display:flex;align-items:center}
 .demo-tab-strip,.demo-nav{padding:3px 9px;gap:clamp(5px,1.1vw,15px);min-width:0}
 .demo-tab-strip{grid-area:strip}
 .demo-nav{grid-area:nav;border-bottom:1px solid var(--prague-line)}
 .demo-tab{
-  flex:none;width:min(25%,200px);gap:6px;padding:4px 7px;min-height:30px;
+  min-width:0;width:min(25%,200px);gap:6px;padding:4px 7px;min-height:30px;
   margin-left:22px;border:1px solid var(--prague-rim);
   color:var(--prague-ink);font-weight:600;border-radius:var(--prague-outer-radius);
   background:var(--prague-selected);box-shadow:inset 0 -2px var(--prague-keyline)
@@ -58,16 +58,19 @@ h1 span{display:block;margin:24px 0 0 .32em;font-size:clamp(1.5rem,2.15vw,2.1rem
 .demo-add{gap:5px}
 .demo-add span{display:none}
 .prague-glyphs{gap:clamp(7px,1vw,15px)}
-.demo-tab-strip .extras{margin-left:auto;padding-left:9px}
+.demo-tab-search,.demo-settings{display:grid;place-items:center}
+.demo-tab-strip .demo-tab-search{margin-left:auto}
+.demo-tools{gap:14px}
+#top:checked~.browser-demo :is(.demo-tools,.demo-settings){border-left:1px solid var(--prague-line);padding-left:14px}
 .demo-tab-strip .sys{padding-left:10px}
-.demo-nav .sys{display:none}
+.demo-nav .sys,.demo-nav .demo-tab-search,.demo-nav>[data-glyph=sidebar]{display:none}
 .demo-address{
   border:1px solid var(--prague-line);border-radius:var(--prague-outer-radius);height:28px;
   background:var(--prague-surface);color:#a9aab0;gap:8px;padding:0 9px;
-  flex:1;max-width:646px;margin-inline:auto;min-width:0
+  flex:1;max-width:69%;margin-inline:auto;min-width:0
 }
-.demo-workspace{grid-area:tab;position:relative;min-width:0;display:grid;place-items:center;padding:18px}
-.pg-home{display:flex;flex-direction:column;align-items:center;width:100%;gap:clamp(14px,2.7vw,27px)}
+.demo-workspace{grid-area:tab;position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:18px}
+.pg-home{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;gap:clamp(14px,2.7vw,27px)}
 .pg-home .logo-and-wordmark{display:flex;align-items:center;gap:12px;color:var(--prague-ink);
   font:600 clamp(1.65rem,4vw,3rem)/1.12 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
   letter-spacing:-.048em;min-width:0;white-space:nowrap
@@ -78,28 +81,44 @@ h1 span{display:block;margin:24px 0 0 .32em;font-size:clamp(1.5rem,2.15vw,2.1rem
   color:#a9aab0;background:#242429;gap:8px;font-size:clamp(.75rem,1.1vw,.91rem)
 }
 .demo-edit{position:absolute;right:12px;bottom:12px;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;background:#2a2e30}
-:is(#left,#right):checked~.browser-demo .demo-tab-strip{
-  flex-direction:column;align-items:stretch;padding:7px;gap:8px
-}
+/* Rail keeps tab search in the navigation bar for vertical tabs. The
+   settings glyph sits above five equal slots, never in a wrapped row. */
+:is(#left,#right):checked~.browser-demo .demo-tab-strip{flex-direction:column;align-items:stretch;padding:7px;gap:8px}
 #left:checked~.browser-demo .demo-tab-strip{border-right:1px solid var(--prague-line)}
 #right:checked~.browser-demo .demo-tab-strip{border-left:1px solid var(--prague-line)}
-:is(#left,#right):checked~.browser-demo .demo-tab{width:100%;margin:0;font-size:.71rem}
+:is(#left,#right):checked~.browser-demo .demo-tab{width:100%;margin:0;font-size:.75rem}
 #left:checked~.browser-demo .demo-tab{box-shadow:inset 2px 0 var(--prague-keyline)}
 #right:checked~.browser-demo .demo-tab{box-shadow:inset -2px 0 var(--prague-keyline)}
-:is(#left,#right):checked~.browser-demo .demo-add{padding:3px 5px;font-size:.71rem}
+:is(#left,#right):checked~.browser-demo .demo-add{padding:3px 5px;font-size:.75rem}
 :is(#left,#right):checked~.browser-demo .demo-add span{display:block}
-:is(#left,#right):checked~.browser-demo .extras{margin-top:auto;margin-inline:0;justify-content:space-between;padding:5px 1px;flex-wrap:wrap}
+:is(#left,#right):checked~.browser-demo .demo-tab-strip .demo-tab-search{display:none}
+:is(#left,#right):checked~.browser-demo .demo-nav .demo-tab-search{display:grid}
+#right:checked~.browser-demo .nav-glyphs [data-glyph=sidebar]{display:none}
+#right:checked~.browser-demo .demo-nav>[data-glyph=sidebar]{display:block;transform:scaleX(-1)}
+:is(#left,#right):checked~.browser-demo .demo-tools{margin-top:auto;flex-direction:column-reverse;align-items:stretch;gap:0}
+:is(#left,#right):checked~.browser-demo .extras{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));place-items:center;gap:0;height:var(--prague-row)
+}
+:is(#left,#right):checked~.browser-demo .demo-settings{width:20%;height:var(--prague-row)}
+:is(#left,#right,#bottom):checked~.browser-demo .demo-address{max-width:57%}
 :is(#left,#right,#bottom):checked~.browser-demo .demo-tab-strip .sys{display:none}
 :is(#left,#right,#bottom):checked~.browser-demo .demo-nav .sys{display:flex}
-#bottom:checked~.browser-demo .demo-tab-strip{border-top:1px solid var(--prague-line)}
-#bottom:checked~.browser-demo .demo-tab{margin-left:0;box-shadow:inset 0 2px var(--prague-keyline)}
+/* Bottom docking has two native rows: tools, then the actual tab strip. */
+#bottom:checked~.browser-demo .demo-tab-strip{
+  display:grid;grid-template-columns:min(35%,200px) 1fr auto;grid-template-rows:1fr 1fr;
+  row-gap:0;padding-block:0;border-top:1px solid var(--prague-line)
+}
+#bottom:checked~.browser-demo .demo-tools{
+  grid-column:1/-1;grid-row:1;align-self:stretch;justify-content:space-between;
+  border-bottom:1px solid var(--prague-line);margin-inline:-9px;padding-inline:12px
+}
+#bottom:checked~.browser-demo .demo-tab{width:100%;margin-left:0;box-shadow:inset 0 2px var(--prague-keyline)}
 .demo-caption{font-size:.81rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:12px;padding-top:11px}
 .demo-badge{font:700 .72rem/1.2 Manrope,system-ui,sans-serif;letter-spacing:.035em;color:var(--paper);white-space:nowrap}
 @media(hover:hover){
   .edge input:not(:checked)+label:hover{background:#ffffff17;color:white}
 }
 @media(max-width:980px){
-  .edge{width:calc(100% - var(--gutter)*2)}
   .edge label{padding:0 11px}
   .intro{grid-template-columns:1fr 1fr;gap:28px}
   .lead .links{gap:18px;font-size:.91rem}
@@ -113,27 +132,34 @@ h1 span{display:block;margin:24px 0 0 .32em;font-size:clamp(1.5rem,2.15vw,2.1rem
   .lead .links{margin-top:18px}
   .city-photo{opacity:.32}
   .edge{gap:5px}
-  .edge strong{width:100%;margin:0 0 6px}
+  .edge strong{width:100%;margin:0 0 6px;text-align:center}
   .edge label{font-size:.83rem;flex:1;padding:0 7px}
   .edge label svg{width:17px}
   .browser-demo{margin-top:10px;border-radius:8px;box-shadow:0 8px 18px #0006;font-size:.72rem}
-  .nav-glyphs [data-glyph=sidebar],.nav-glyphs [data-glyph=forward],.extras svg:nth-child(n+4){display:none}
-  .demo-tab{width:min(54%,200px);margin-left:0;font-size:.72rem}
+  .nav-glyphs [data-glyph=forward]{display:none}
+  .demo-tab{width:min(40%,200px);margin-left:0;font-size:.72rem}
+  .demo-tools{gap:8px}
+  #top:checked~.browser-demo :is(.demo-tools,.demo-settings){padding-left:8px}
   .demo-edit{width:24px;height:24px;right:8px;bottom:8px}
   .demo-edit svg{width:13px;height:13px}
 }
 @media(max-width:520px){
   .edge label{flex-direction:column;gap:4px;min-height:49px;font-size:.755rem;padding:0 4px}
-  .demo-caption{flex-wrap:wrap;text-align:center;gap:1px 9px;justify-content:flex-start;font-size:.76rem}
-  .browser-demo{--prague-side:35%;--prague-row:33px}
+  .demo-caption{flex-wrap:wrap;text-align:center;gap:1px 9px;font-size:.76rem}
+  .browser-demo{--prague-side:max(106px,35%);--prague-row:33px}
   .demo-workspace{padding:11px}
-  .demo-tab-strip .extras,.demo-nav .sys,.demo-tab-strip>.sys{display:none!important}
-  .demo-tab-strip>svg{margin-left:auto}
-  :is(#left,#right):checked~.browser-demo .demo-tab-strip>.extras{display:flex!important}
-  .demo-tab{min-height:26px}
+  #top:checked~.browser-demo .extras,.demo-tab-strip>.sys,:is(#left,#right,#bottom):checked~.browser-demo .demo-nav .sys{display:none}
+  #top:checked~.browser-demo .demo-tools{border:0;padding:0}
+  .demo-tab{min-height:26px;width:54%}
+  :is(#left,#right):checked~.browser-demo .demo-tab{padding-inline:4px;gap:4px;font-size:.67rem}
+  :is(#left,#right):checked~.browser-demo .demo-tab span{white-space:normal}
+  :is(#left,#right):checked~.browser-demo .demo-tools svg{width:13px;height:13px}
+  #bottom:checked~.browser-demo .demo-tab-strip{grid-template-columns:54% 1fr auto}
   .demo-tab img{width:13px;height:13px}
   .demo-tab svg:last-child{width:9px}
   .demo-add>span,.demo-edit{display:none}
   .pg-home .logo-and-wordmark{gap:6px;font-size:1.5rem}
   .pg-home .logo-and-wordmark img{width:27px}
+  .pg-home .search-wrapper{padding-inline:8px;gap:5px;font-size:.72rem}
+  .pg-home .search-wrapper svg{width:16px}
 }
