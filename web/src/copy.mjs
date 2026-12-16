@@ -51,8 +51,8 @@ export const copy = {
   ],
   privacy: ['Что уходит в сеть?', 'What goes online?'],
   privacyIntro: [
-    'Для работы в Prague не нужен аккаунт. В новом профиле уже включены строгая защита от отслеживания и режим «Только HTTPS».',
-    'You can browse without an account. New profiles start with strict tracking protection and HTTPS-Only Mode enabled.',
+    'Prague работает без аккаунта и блокирует известные трекеры. Сайты по-прежнему видят ваш IP‑адрес.',
+    'Prague blocks known trackers without requiring an account. Websites can still see your IP address.',
   ],
   questions: [
     [['Кто видит мой поисковый запрос?', 'Who sees my search?'], [
@@ -73,21 +73,19 @@ export const copy = {
     ]],
   ],
   privacySource: ['Проверить настройки в коде', 'Review the settings in code'],
+  newProfile: ['Настройки нового профиля', 'New profile defaults'],
   protectionHeading: ['Защита от отслеживания', 'Tracking protection'],
   protectionMode: ['Строгая', 'Strict'],
-  newProfile: ['В новом профиле', 'In a new profile'],
   protectionExplain: [
-    'Блокирует больше трекеров. Если сайт работает некорректно, режим можно изменить в настройках браузера.',
-    'Blocks more trackers. If a site does not work properly, you can change the mode in the browser settings.',
+    'Строгий режим блокирует больше трекеров, чем стандартный. Если сайт работает неправильно, для него можно сделать исключение.',
+    'Strict mode blocks more trackers than Standard. If a site stops working, you can make an exception for that site.',
   ],
   httpsLabel: ['Только HTTPS', 'HTTPS-Only Mode'],
-  enabled: ['Включён', 'On'],
+  enabled: ['Включён', 'Enabled'],
   httpsExplain: [
-    'Prague предлагает защищённое соединение. Если сайт поддерживает только HTTP, браузер предупреждает перед переходом.',
+    'Prague сначала пробует установить защищённое соединение. Если сайт работает только по HTTP, перед переходом появится предупреждение.',
     'Prague tries a secure connection first. If a site only supports HTTP, the browser warns you before opening it.',
   ],
-  privacyPreview: ['Настройки нового профиля Prague', 'Prague’s new profile settings'],
-  protectionDemo: ['Обзор настроек. Здесь параметры браузера не меняются.', 'Settings overview. This page doesn’t change your browser settings.'],
   widgetTitle: ['Новая вкладка под ваши задачи', 'A new tab for your routine'],
   widgetIntro: [
     'В тестовой сборке новый профиль открывается без виджетов. Добавляйте нужные, меняйте их порядок или скройте все сразу. Ниже можно попробовать каждый.',

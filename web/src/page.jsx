@@ -38,28 +38,21 @@ function Highlights() {
 }
 
 function Protection() {
+  const defaults = [
+    [c.protectionHeading, c.protectionMode, c.protectionExplain],
+    [c.httpsLabel, c.enabled, c.httpsExplain],
+  ]
   return <section className="protection" aria-labelledby="protection-title">
-    <div className="prefs-title">
-      <Icon name="shield" size={21}/>
-      <L as="h3" text={c.protectionHeading} id="protection-title"/>
-    </div>
-    <details>
-      <summary>
-        <L text={c.protectionMode}/>
-        <L text={c.newProfile} className="protection-state"/>
-        <Icon name="down" size={17}/>
-      </summary>
-      <L as="p" text={c.protectionExplain}/>
-    </details>
-    <details>
-      <summary>
-        <L text={c.httpsLabel}/>
-        <L text={c.enabled} className="protection-state"/>
-        <Icon name="down" size={17}/>
-      </summary>
-      <L as="p" text={c.httpsExplain}/>
-    </details>
-    <L as="p" className="protection-note" text={c.protectionDemo}/>
+    <h3 id="protection-title"><Icon name="shield" size={21}/><L text={c.newProfile}/></h3>
+    {defaults.map(([label, state, explanation]) =>
+      <details key={label[1]}>
+        <summary>
+          <L text={label}/>
+          <L text={state} className="protection-state"/>
+          <Icon name="plus" size={18}/>
+        </summary>
+        <L as="p" text={explanation}/>
+      </details>)}
   </section>
 }
 
