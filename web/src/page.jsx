@@ -2,83 +2,108 @@
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Brand, Icon } from './icons.jsx'
-import { copy, repository } from './copy.mjs'
-import { Demo } from './window.jsx'
+import { copy as c, repository } from './copy.mjs'
+import { L, Locale } from './language.jsx'
+import { Intro, Screen, Lightbox } from './window.jsx'
 import { Widgets } from './widgets.jsx'
 
-function Top({ c }) {
-  const ru = c.lang === 'ru'
-  return <header id="top" className="wrap site-top">
-    <a href="#content" className="skip">{c.skip}</a>
-    <a href="#top" aria-label={c.home}><Brand /></a>
-    <nav aria-label={c.menu}>
-      {['widgets', 'privacy', 'releases'].map((id, i) => <a key={id} href={'#' + id}>{c.nav[i]}</a>)}
-    </nav>
-    <div className="actions">
-      <a href={ru ? './en.html' : './index.html'} className="language"
-        lang={ru ? 'en' : 'ru'} hrefLang={ru ? 'en' : 'ru'} aria-label={c.other}>
-        {ru ? 'EN' : 'RU'}
-      </a>
-      {repository && <a className="source" href={repository} rel="noreferrer"><Icon name="code" /> GitHub</a>}
+function Top({ lang }) {
+  const ru = lang === 'ru'
+  return <header className="site-top">
+    <div className="wrap bar">
+      <L as="a" href="#content" className="skip" text={c.skip}/>
+      <a className="home" href="#page-top"><Brand /></a>
+      <nav>
+        {['preview', 'privacy', 'widgets', 'releases'].map((id, i) =>
+          <L as="a" key={id} href={'#' + id} text={c.nav[i]}/>)}
+      </nav>
+      <div className="actions">
+        <a className="language" href={ru ? './en.html' : './index.html'}
+          lang={ru ? 'en' : 'ru'} hrefLang={ru ? 'en' : 'ru'}
+          aria-label={ru ? 'English' : 'Русский'}>{ru ? 'EN' : 'RU'}</a>
+        <a className="source" href={repository} rel="noreferrer">
+          <Icon name="code" size={18}/> GitHub <Icon name="external" size={12}/>
+        </a>
+      </div>
     </div>
   </header>
 }
 
-function Privacy({ c }) {
-  return <section id="privacy" className="privacy" aria-labelledby="privacy-heading">
-    <div className="wrap pair" data-show="">
-      <div><h2 id="privacy-heading">{c.privacy}</h2><p>{c.privacyIntro}</p></div>
-      <div className="questions">
-        {c.details.map(([heading, description], i) =>
-          <details key={heading} open={i === 0}>
-            <summary>{heading}<Icon name="plus" size={24} /></summary>
-            <p>{description}</p>
-          </details>
-        )}
+function Highlights() {
+  return <ul className="wrap features" data-place="" data-show="">
+    {c.highlights.map(([icon, title, text]) => <li key={icon}>
+      <Icon name={icon} size={28}/><L as="h3" text={title}/><L as="p" text={text}/>
+    </li>)}
+  </ul>
+}
+
+function Privacy() {
+  return <section id="privacy" className="privacy" aria-labelledby="privacy-heading" data-place="">
+    <div className="wrap pair">
+      <div data-show="">
+        <L as="h2" id="privacy-heading" text={c.privacy}/>
+        <L as="p" text={c.privacyIntro}/>
+        <div className="native-privacy">
+          <Screen name="privacy" description={['Строгая защита в настройках Prague', 'Strict protection in Prague settings']}/>
+        </div>
+      </div>
+      <div className="questions" data-place="">
+        {c.questions.map(([question, answer], i) =>
+          <details key={i} open={i === 0}>
+            <summary><L text={question}/><Icon name="plus" size={20}/></summary>
+            <L as="p" text={answer}/>
+          </details>)}
+        <a className="text-link" href={repository + '/blob/main/config/policies.json'} rel="noreferrer">
+          <L text={c.privacySource}/><Icon name="external" size={15}/>
+        </a>
       </div>
     </div>
   </section>
 }
 
-function Releases({ c }) {
+function Releases() {
   const builds = [['Windows', 'x64', c.testing], ['Linux', 'x64', c.planned], ['macOS', 'Apple Silicon', c.planned]]
-  return <section id="releases" className="wrap releases pair" aria-labelledby="releases-heading" data-show="">
-    <div>
-      <h2 id="releases-heading">{c.versionsTitle}</h2>
-      <p>{c.availability}</p>
-      {repository && <a href={repository} className="code" rel="noreferrer"><Icon name="code" />{c.source}</a>}
+  return <section id="releases" className="releases" aria-labelledby="releases-heading" data-place="">
+    <div className="wrap pair">
+      <div data-show="">
+        <L as="h2" text={c.versionsTitle} id="releases-heading"/>
+        <L as="p" text={c.availability}/>
+        <div className="links">
+          <a className="primary" href={repository} rel="noreferrer"><L text={c.source}/><Icon name="external" size={15}/></a>
+          <a href={repository + '/blob/main/docs/BUILD.md'} rel="noreferrer"><L text={c.build}/><Icon name="external" size={15}/></a>
+        </div>
+      </div>
+      <table aria-labelledby="releases-heading">
+        <thead><tr>{[c.platform, c.arch, c.status].map((label,i) => <L key={i} as="th" text={label} scope="col"/>)}</tr></thead>
+        <tbody>{builds.map(([platform, arch, status]) => <tr key={platform}>
+          <th scope="row">{platform}</th><td>{arch}</td><L as="td" text={status}/>
+        </tr>)}</tbody>
+      </table>
     </div>
-    <table aria-labelledby="releases-heading">
-      <thead><tr>{[c.platform, c.arch, c.status].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-      <tbody>{builds.map(([platform, arch, status]) => <tr key={platform}>
-        <th scope="row">{platform}</th><td>{arch}</td><td>{status}</td>
-      </tr>)}</tbody>
-    </table>
   </section>
 }
 
-function Bottom({ c }) {
-  return <footer className="wrap site-bottom">
-    <a href="#top" aria-label={c.home}><Brand /></a>
+function Bottom() {
+  return <footer className="wrap site-bottom" data-place="">
+    <a href="#page-top"><Brand /></a>
+    <L as="p" text={c.attribution}/>
     <a href="./MPL-2.0.txt">MPL 2.0</a>
-    <a href="./Manrope-LICENSE.txt">{c.credits}</a>
-    <a href="#top">{c.up}</a>
+    <L as="a" href="./Manrope-LICENSE.txt" text={c.credits}/>
+    <a href="#page-top"><L text={c.up}/><Icon name="up" size={16}/></a>
   </footer>
 }
 
-function Page({ c }) {
-  return <>
-    <Top c={c} />
+export function render(lang) {
+  return renderToStaticMarkup(<Locale.Provider value={lang === 'ru' ? 0 : 1}>
+    <Top lang={lang}/>
     <main id="content" tabIndex={-1}>
-      <Demo c={c} />
-      <Widgets c={c} />
-      <Privacy c={c} />
-      <Releases c={c} />
+      <Intro/>
+      <Highlights/>
+      <Privacy/>
+      <Widgets/>
+      <Releases/>
     </main>
-    <Bottom c={c} />
-  </>
-}
-
-export function render(language) {
-  return renderToStaticMarkup(<Page c={copy[language]} />)
+    <Bottom/>
+    <Lightbox/>
+  </Locale.Provider>)
 }

@@ -37,24 +37,42 @@ function pages() {
   }
 }
 
-// A portable preview can be opened directly on Windows. Enforce the single
-// dependency-free classic script contract before removing module CORS mode;
-// web deployment still serves ordinary cacheable, hashed files.
+// Inline the small, compiled CSS + JS after Vite's URL transformation.
+// A successful HTML request now guarantees layout and locale switching,
+// even on a flaky connection. No React, hydration, or CSS chunk at runtime.
 function portablePreview() {
   return {
     name: 'prague:portable-preview',
     apply: 'build',
-    transformIndexHtml: {
+    generateBundle: {
       order: 'post',
-      handler(html, { bundle }) {
-        const chunks = Object.values(bundle).filter(item =>
-          item.type === 'chunk' && html.includes(item.fileName))
-        if (chunks.length !== 1 || chunks[0].imports.length ||
-            chunks[0].dynamicImports.length || chunks[0].exports.length) {
-          throw new Error('The portable preview requires one standalone enhancement script')
+      handler(_, bundle) {
+        const outputs = Object.values(bundle)
+        const html = outputs.filter(x => x.fileName.endsWith('.html'))
+        const css = outputs.filter(x => x.fileName.endsWith('.css'))
+        const js = outputs.filter(x => x.type === 'chunk')
+        if (html.length !== 2 || css.length !== 1 || js.length !== 1 ||
+            js[0].imports.length || js[0].dynamicImports.length || js[0].exports.length) {
+          throw new Error('Expected 2 localized pages, one stylesheet and one standalone script')
         }
-        return html.replace('<script type="module" crossorigin ', '<script defer ')
-          .replace('<link rel="stylesheet" crossorigin ', '<link rel="stylesheet" ')
+        const styles = String(css[0].source).replace(/url\((['"]?)\.\//g, 'url($1./assets/')
+        // The module is shipped as a classic inline script. Preserve module
+        // strictness and lexical scope (in particular block-level functions).
+        const script = '(()=>{"use strict";' + js[0].code + '\n})();'
+        if (/<\/style/i.test(styles) || /<\/script/i.test(script)) throw new Error('Invalid inline asset')
+        for (const page of html) {
+          let source = String(page.source)
+          const match = source.match(/<script type="module"[^>]*><\/script>/)
+          const link = source.match(/<link rel="stylesheet"[^>]*>/)
+          if (!match?.[0].includes(js[0].fileName) || !link?.[0].includes(css[0].fileName)) {
+            throw new Error('Unexpected Vite document structure: ' + page.fileName)
+          }
+          source = source.replace(link[0], () => '<style>' + styles + '</style>')
+          source = source.replace(match[0], '').replace('</body>', () => '<script>' + script + '</script></body>')
+          page.source = source
+        }
+        delete bundle[css[0].fileName]
+        delete bundle[js[0].fileName]
       },
     },
   }

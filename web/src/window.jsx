@@ -1,84 +1,66 @@
 // SPDX-License-Identifier: MPL-2.0
 import React from 'react'
-import { Icon, Brand } from './icons.jsx'
+import { copy as c } from './copy.mjs'
+import { L } from './language.jsx'
+import { Icon } from './icons.jsx'
 
-const edges = ['left', 'top', 'bottom', 'right']
-const papers = ['vltava', 'fold', 'tram', 'charles']
-
-function Options({ c }) {
-  return <div className="controls">
-    <fieldset className="switches">
-      <legend className="sr">{c.edge}</legend>
-      {edges.map((edge, i) =>
-        <label className="edge" key={edge}>
-          <input className="sr" type="radio" name="edge" value={edge} defaultChecked={edge === 'top'} />
-          <span><Icon name={edge} />{c.edges[i]}</span>
-        </label>
-      )}
-    </fieldset>
-    <fieldset className="papers">
-      <legend className="sr">{c.wallpaper}</legend>
-      {papers.map((paper, i) =>
-        <label className="paper" key={paper} title={c.wallpapers[i]}>
-          <input className="sr" type="radio" name="paper" value={paper} defaultChecked={i === 0} />
-          <span className={'swatch ' + paper}><span className="sr">{c.wallpapers[i]}</span></span>
-        </label>
-      )}
-    </fieldset>
-  </div>
+// Both languages share a stable frame. Each asset is a native clean-profile
+// capture from Prague, not a re-creation of the browser in HTML.
+export function Screen({ name, description, hero = false, priority = false }) {
+  return ['ru', 'en'].map((lang, i) => {
+    const url = './captures/' + lang + '-' + name + '.webp'
+    return <a className="shot" lang={lang} key={lang} href={url} data-expand=""
+      aria-label={c.enlarge[i] + ': ' + description[i]}>
+      <img alt={description[i]} src={url} width={hero ? 1440 : undefined}
+        height={hero ? 900 : undefined} loading={priority ? 'eager' : 'lazy'}
+        decoding="async" fetchPriority={priority ? 'high' : 'low'} />
+      <span className="zoom"><Icon name="expand" size={17}/>{hero && c.enlarge[i]}</span>
+    </a>
+  })
 }
 
-function TabStrip({ c }) {
-  return <div className="strip">
-    {c.tabs.map((name, i) =>
-      <div key={name} className={'tab' + (i === 0 ? ' active' : '')}>
-        {i === 0 ? <img alt="" src="/Prague.svg" width="16" height="16" /> :
-          <Icon name={i === 1 ? 'place' : 'map'} />}
-        <span>{name}</span><Icon name="close" />
-      </div>
-    )}
-    <Icon name="plus" />
-    <div className="tools">
-      {['tabs', 'star', 'clock', 'key', 'resources'].map(name => <Icon key={name} name={name} />)}
-    </div>
-  </div>
-}
-
-function Window({ c }) {
-  return <div className="window" role="img" aria-label={c.demo}>
-    <div className="window-grid" aria-hidden="true">
-      <TabStrip c={c} />
-      <div className="location">
-        <Icon name="left" />
-        <Icon name="back" /><Icon name="forward" /><Icon name="reload" />
-        <span className="url"><Icon name="search" /><span className="url-full">{c.address}</span><span className="url-compact">{c.shortAddress}</span></span>
-        <Icon name="menu" />
-      </div>
-      <span className="system">
-        <Icon name="minimize" /><Icon name="maximize" /><Icon name="close" />
-      </span>
-      <div className="wall">
-        {papers.map(name =>
-          <img className={'wall-art ' + name} key={name} width="1600" height="1000" alt=""
-            fetchPriority={name === 'vltava' ? 'high' : 'low'} src={'/prague-' + name + '.svg'} />
-        )}
-        <div className="newtab">
-          <Brand />
-          <span className="search"><Icon name="search" />{c.search}</span>
+export function Intro() {
+  return <div className="hero" data-place="">
+    <div className="wrap intro">
+      <h1>Prague<L text={c.heading} /></h1>
+      <div className="lead">
+        <L as="p" text={c.intro} />
+        <div className="links">
+          <a className="primary" href="#preview"><L text={c.explore}/><Icon name="down" size={17}/></a>
+          <a href="#releases"><L text={c.nav[3]}/><Icon name="down" size={16}/></a>
         </div>
-        <span className="pencil"><Icon name="pen" /></span>
       </div>
+    </div>
+    <div className="city">
+      <img className="city-photo" src="/prague-skyline.webp" width="1440" height="960"
+        fetchPriority="low" alt="" aria-hidden="true" />
+      <fieldset id="preview" className="edge" data-place="">
+        <L as="legend" text={c.placement} className="sr"/>
+        <L as="strong" text={c.mode} />
+        {c.edges.map(([key, label]) => <React.Fragment key={key}>
+          <input className="sr" id={key} type="radio" name="edge" value={key} defaultChecked={key === 'top'}/>
+          <label htmlFor={key}><Icon name={key}/><L text={label} /></label>
+        </React.Fragment>)}
+        <div className="screens">
+          {c.edges.map(([key, , alt]) => <div className={'pane ' + key} key={key}>
+            <Screen name={key} description={alt} hero priority={key === 'top'}/>
+          </div>)}
+        </div>
+        <L text={c.capture} className="caption" />
+      </fieldset>
     </div>
   </div>
 }
 
-export function Demo({ c }) {
-  return <section className="hero wrap" aria-labelledby="main-title">
-    <h1 id="main-title">{c.title}</h1>
-    <p className="intro">{c.intro}</p>
-    <div className="demo" data-preview="">
-      <Options c={c} />
-      <Window c={c} />
+export function Lightbox() {
+  return <dialog aria-labelledby="shot-name">
+    <div className="viewer">
+      <header>
+        <strong id="shot-name"></strong>
+        <button type="button" className="ratio" aria-pressed="false"><span>1:1</span><L text={['Вписать', 'Fit']}/></button>
+        <button type="button" className="close"><L text={c.close}/><Icon name="close" size={18}/></button>
+      </header>
+      <div className="viewer-body" tabIndex={0}><img alt="" /></div>
     </div>
-  </section>
+  </dialog>
 }
